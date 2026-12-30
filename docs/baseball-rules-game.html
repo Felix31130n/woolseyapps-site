@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Baseball Rules Game: Play Free in Your Browser | Woolsey Studios</title>
+<meta name="description" content="Learn baseball rules on a live field: outs, strikes, innings, hitting and defense. Play Worlds 1 and 2 free in your browser. The full app is coming soon.">
+<link rel="canonical" href="https://www.woolseyapps.com/baseball-rules-game">
+<meta property="og:title" content="Baseball Rules Game: Play Free in Your Browser | Woolsey Studios">
+<meta property="og:description" content="Learn baseball rules on a live field: outs, strikes, innings, hitting and defense. Play Worlds 1 and 2 free in your browser. The full app is coming soon.">
+<link rel="icon" href="icons/basketball.webp">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap"><p><a href="./">← All apps</a></p><h1>Learn Baseball Rules &amp; Plays: play free in your browser</h1>
+<iframe src="play/baseball.html" title="Learn Baseball free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div class="info"><p>Learn baseball the way a new fan needs it: outs, strikes and innings, hitting, defense, pitching, base running and how a game is scored. Worlds 1 and 2 are free to play right here. The full app is coming soon to the App Store and Google Play, with Worlds 3 to 9, more practice drills and legend cards.</p><h2>What you learn</h2><ul><li>Outs, strikes, balls and innings</li><li>At the plate: hits, walks and strikeouts</li><li>Every position on defense, and force outs and tags</li><li>Pitching: the count, the zone and the pitches</li><li>Base running, stealing and tagging up</li><li>Scoring, stats and strategy</li><li>Real-life drills, the big leagues and the legends of the game</li></ul><p>Coming soon to the App Store and Google Play. Free to start, one $1.99 unlock. No ads, no subscription.</p></div></div>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>

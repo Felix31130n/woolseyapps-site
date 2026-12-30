@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hockey Rules Game: Play Free in Your Browser | Woolsey Studios</title>
+<meta name="description" content="Learn hockey rules by making the calls: the rink, offside, icing, penalties and the power play. Play the first two shifts free in your browser, then get the app.">
+<link rel="canonical" href="https://www.woolseyapps.com/hockey-rules-game">
+<meta property="og:title" content="Hockey Rules Game: Play Free in Your Browser | Woolsey Studios">
+<meta property="og:description" content="Learn hockey rules by making the calls: the rink, offside, icing, penalties and the power play. Play the first two shifts free in your browser, then get the app.">
+<link rel="icon" href="icons/basketball.webp">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap"><p><a href="./">← All apps</a></p><h1>Learn Hockey Rules &amp; Positions: play free in your browser</h1>
+<iframe src="play/hockey.html" title="Learn Hockey free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div class="info"><p>Make the calls on the ice and learn hockey the way a ref sees it: the rink and its lines, and offside. Shifts 1 and 2 are free to play right here. Get the app to keep going: icing, tagging up, every player&#x27;s job, penalties and the power play, and kids&#x27; versus pro rules.</p><h2>What you learn</h2><ul><li>The rink and its lines</li><li>Offside</li><li>Icing</li><li>Tag up and faceoffs</li><li>Every player&#x27;s job</li><li>Penalties and the power play</li><li>Close games, kids&#x27; rules and the pros</li></ul><a class="btn" href="https://apps.apple.com/us/app/id6852010991">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p></div></div>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>

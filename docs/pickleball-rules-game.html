@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pickleball Rules Game: Play Free in Your Browser | Woolsey Studios</title>
+<meta name="description" content="Learn pickleball rules by making the calls: the serve, the two-bounce rule, the kitchen and scoring. Play the first three worlds free in your browser, then get the app.">
+<link rel="canonical" href="https://www.woolseyapps.com/pickleball-rules-game">
+<meta property="og:title" content="Pickleball Rules Game: Play Free in Your Browser | Woolsey Studios">
+<meta property="og:description" content="Learn pickleball rules by making the calls: the serve, the two-bounce rule, the kitchen and scoring. Play the first three worlds free in your browser, then get the app.">
+<link rel="icon" href="icons/basketball.webp">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap"><p><a href="./">← All apps</a></p><h1>Learn Pickleball Rules &amp; Scoring: play free in your browser</h1>
+<iframe src="play/pickleball.html" title="Learn Pickleball free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div class="info"><p>Learn pickleball by making the calls: the court, the serve and the two-bounce rule. Worlds 1 to 3 are free to play right here. Get the app to keep going: the kitchen rule, every fault, calling the score in singles and doubles, and where to stand.</p><h2>What you learn</h2><ul><li>The court and its lines</li><li>How to serve, and where it must land</li><li>The two-bounce rule</li><li>The kitchen rule, line by line</li><li>Every fault that ends a rally</li><li>Calling the score in singles and doubles</li><li>Real-life practice drills for the court</li></ul><a class="btn" href="https://apps.apple.com/us/app/id6850498178">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p></div></div>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>

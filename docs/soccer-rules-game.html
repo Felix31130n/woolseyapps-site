@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Soccer Rules Game: Play Free in Your Browser | Woolsey Studios</title>
+<meta name="description" content="Learn soccer rules by making the calls: goals, throw-ins, corners, goal kicks and offside. Play the first three matchdays free in your browser, then get the app.">
+<link rel="canonical" href="https://www.woolseyapps.com/soccer-rules-game">
+<meta property="og:title" content="Soccer Rules Game: Play Free in Your Browser | Woolsey Studios">
+<meta property="og:description" content="Learn soccer rules by making the calls: goals, throw-ins, corners, goal kicks and offside. Play the first three matchdays free in your browser, then get the app.">
+<link rel="icon" href="icons/basketball.webp">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap"><p><a href="./">← All apps</a></p><h1>Learn Soccer Rules &amp; Positions: play free in your browser</h1>
+<iframe src="play/soccer.html" title="Learn Soccer free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div class="info"><p>Make the calls on a live field and learn soccer the way a ref sees it: when a goal counts, throw-ins, corners and goal kicks, and offside. Matchdays 1 to 3 are free to play right here. Get the app to keep going: positions and formations, fouls and cards, referee signals and youth rules.</p><h2>What you learn</h2><ul><li>When the whole ball is out, and when a goal counts</li><li>Throw-ins, corner kicks and goal kicks</li><li>Offside, made simple, then the fine print</li><li>Every position and how formations work</li><li>Fouls, handball, penalties, free kicks and the wall</li><li>Yellow and red cards, referee signals and youth rules</li><li>16 real-life training drills</li></ul><a class="btn" href="https://apps.apple.com/us/app/id6850484179">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p></div></div>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>

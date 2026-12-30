@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>World Stage Country Simulator: Play Free | Woolsey Studios</title>
+<meta name="description" content="Lead any real country in this country simulator: the economy, elections, trade, rivals and war. Play your first country free in your browser, then get the app.">
+<link rel="canonical" href="https://www.woolseyapps.com/country-simulator-game">
+<meta property="og:title" content="World Stage Country Simulator: Play Free | Woolsey Studios">
+<meta property="og:description" content="Lead any real country in this country simulator: the economy, elections, trade, rivals and war. Play your first country free in your browser, then get the app.">
+<link rel="icon" href="icons/basketball.webp">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap"><p><a href="./">← All apps</a></p><h1>World Stage: lead a real country, free in your browser</h1>
+<iframe src="play/worldstage.html" title="World Stage free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div class="info"><p>Pick a real country and lead it one decision at a time: the economy, your people, trade, rivals and war. Your first country is free to play right here, from the first season to the 10-year verdict. Get the app to lead any of 196 countries, start again as often as you like, and keep going after year 10.</p><h2>What you do</h2><ul><li>Lead any real country, one decision at a time</li><li>Grow the economy and keep your people happy</li><li>Trade with, help or cut off other countries on the map</li><li>Win elections and stay in power for 10 years</li><li>Face a rival with plans of its own</li><li>Build projects, pass policies and form alliances</li><li>Mini games decide the big moments</li></ul><a class="btn" href="https://apps.apple.com/us/app/id6851037266">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p></div></div>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>

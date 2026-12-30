@@ -1,0 +1,93 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/f0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/f0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/f0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{--bg:#fbfbfd;--fg:#14141c;--mut:#4a4f60;--card:#f0f0f3;--edge:#9a9aa3;--pill:#e4e4ea;--pilltxt:#5c5c66;--live:#1c6b32;--btn:#fbfbfd;--panel:#eef0f6;color-scheme:only light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121218;--fg:#f1f1f6;--mut:#b7b9c6;--card:#1d1d26;--edge:#4a4b58;--pill:#2c2d39;--pilltxt:#c3c4cf;--live:#6ddc8b;--btn:#15151c;--panel:#1b1c25;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121218;--fg:#f1f1f6;--mut:#b7b9c6;--card:#1d1d26;--edge:#4a4b58;--pill:#2c2d39;--pilltxt:#c3c4cf;--live:#6ddc8b;--btn:#15151c;--panel:#1b1c25;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.12}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.brand{text-decoration:none;font-size:17px}
+nav{display:flex;gap:clamp(12px,3vw,44px);align-items:center}
+nav a{text-decoration:none;font-size:15px;padding:6px 0}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+#theme{font:inherit;font-size:14px;color:var(--fg);background:var(--btn);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;cursor:pointer;min-width:76px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:30px;padding-bottom:40px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);margin:0 0 22px;letter-spacing:-.01em}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.jump a{border:1px solid var(--edge);border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:15px}
+.icons{background:var(--panel);border-radius:26px;padding:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.icons img{width:100%;height:auto;aspect-ratio:1;border-radius:22%;display:block}
+section h2{font-size:clamp(32px,4vw,48px);text-align:center;margin:56px 0 6px}
+.sub{text-align:center;color:var(--mut);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:22px;padding:26px;display:flex;flex-direction:column;align-items:flex-start}
+.card img{width:76px;height:76px;border-radius:18px;margin-bottom:18px}
+.badge{font-size:14px;line-height:1;background:var(--pill);color:var(--pilltxt);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.badge.live{color:var(--live);font-weight:600}
+.card h3{font-size:19px;margin:12px 0 8px}
+.card p{margin:0 0 12px}
+.price{font-weight:700;font-size:15px;margin-top:auto!important}
+.btn{display:block;width:100%;text-align:center;border:1px solid var(--edge);border-radius:999px;padding:10px;background:var(--btn);text-decoration:none;font-size:16px}
+a.btn:hover,.jump a:hover{background:var(--pill)}
+span.btn{color:var(--mut);border-style:dashed}
+.free{margin-top:20px}
+.free h2{text-align:left;font-size:28px;margin:0 0 4px}
+.free>p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+.t{flex:0 0 136px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--edge);text-decoration:none}
+.t img{width:64px;height:64px;border-radius:14px}
+.t b{font-family:"Space Grotesk",sans-serif;font-size:13.5px;text-align:center;line-height:1.2}
+.t span{font-size:13px;font-weight:700;color:var(--bg);background:var(--fg);border-radius:999px;padding:3px 12px;margin-top:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin-top:64px}
+.facts h3{margin:0 0 6px;font-size:22px}
+.facts p{margin:0;color:var(--mut)}
+footer{border-top:1px solid var(--edge);margin-top:56px;padding:22px 0 36px;font-size:14px;color:var(--mut)}
+.doc{max-width:820px}
+.doc h1{font-size:clamp(34px,5vw,52px)}
+.doc h2{text-align:left;font-size:26px;margin:34px 0 8px}
+.doc h3{font-size:19px;margin:24px 0 4px}
+.doc p{margin:0 0 12px}
+.game h1{font-size:clamp(30px,4.6vw,52px);margin:10px 0 18px}
+.game iframe{display:block;width:100%;height:100vh;height:100svh;border:0;border-radius:6px;background:#0b1220;color-scheme:light}
+.game .info{max-width:820px;margin-top:26px}
+.game .info .btn{max-width:340px;margin:18px 0 10px}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:26px;padding-top:6px}
+ .icons{padding:16px;gap:10px;border-radius:18px}
+ .wrap{padding:0 18px}
+ .game .wrap{padding:0 10px}
+}

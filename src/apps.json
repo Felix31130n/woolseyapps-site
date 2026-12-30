@@ -1,0 +1,36 @@
+{
+ "_how": "One line per app. status: live (needs apple), review, or soon. Live apps sort to the top of their section by themselves. After a change run: python3 build.py",
+ "sections": [
+  {"id":"learning","title":"Learning Games","unit":["game","games"],"blurb":"Learn a sport, a skill or a subject by playing it. Each one opens free.","price":"Free to start, $1.99 unlock"},
+  {"id":"strategy","title":"Strategy Games","unit":["game","games"],"blurb":"Long games of big decisions. Lead a country or run a company, one choice at a time.","price":"Free to start, $1.99 unlock"},
+  {"id":"courses","title":"Courses","unit":["course","courses"],"blurb":"Deep, self-paced courses for adults. The first 3 parts are free.","price":"Parts 1 to 3 free, $19.99 once"},
+  {"id":"tools","title":"Productivity Tools","unit":["tool","tools"],"blurb":"Useful tools for work.","price":"Free"}
+ ],
+ "apps": [
+  {"icon":"basketball","cat":"learning","status":"live","apple":"6847992574","name":"Learn Basketball Rules & Plays","line":"Rules, plays, defense and the legends. Shoot, pass and play D as you learn."},
+  {"icon":"football","cat":"learning","status":"review","name":"Learn Football Rules & Plays","line":"Downs, positions, plays, penalties and the legends. Throw, kick and juke as you learn."},
+  {"icon":"baseball","cat":"learning","status":"review","name":"Learn Baseball Rules & Plays","line":"Balls and strikes, outs, pitching, base running and the legends. Swing in a real ballpark as you learn."},
+  {"icon":"bowling","cat":"learning","status":"review","name":"Learn to Bowl: Tips & Scoring","line":"Aim, spin, spares and scoring on a neon lane, plus the pros and the history."},
+  {"icon":"soccer","cat":"learning","status":"live","apple":"6850484179","name":"Learn Soccer Rules & Positions","line":"Offside, restarts, positions, fouls and youth rules. Make the calls on a live field as you learn."},
+  {"icon":"pickleball","cat":"learning","status":"live","apple":"6850498178","name":"Learn Pickleball Rules & Score","line":"The court, the serve, the kitchen and the score, learned by calling real plays on the court."},
+  {"icon":"invest","cat":"learning","status":"review","name":"Learn to Invest: Stock Game","line":"Stocks, charts, bonds and crypto, taught with games and a play-money market."},
+  {"icon":"morse","cat":"learning","status":"review","name":"Learn Morse Code: Tap & Hear","line":"Learn Morse code for good. Take a short test and learn the way that fits you."},
+  {"icon":"songwriting","cat":"learning","status":"live","apple":"6848919087","name":"Learn Songwriting & Chords","line":"Music theory for writing songs: keys, chords and progressions on piano and guitar."},
+  {"icon":"tennis","cat":"learning","status":"live","apple":"6852042415","name":"Learn Tennis Rules & Scoring","line":"Serves, ball marks, deuce, sets, tiebreaks and doubles. Play the point, then run the scoreboard."},
+  {"icon":"hockey","cat":"learning","status":"live","apple":"6852010991","name":"Learn Hockey Rules & Positions","line":"Offside, icing, penalties and power plays. Freeze the play at the blue line, then make the call."},
+  {"icon":"golf","cat":"learning","status":"live","apple":"6852216330","name":"Learn Golf Rules & Scoring","line":"Keep score, take the right drop and mind your manners. Swing, putt and rule on it as you play nine holes."},
+  {"icon":"math","cat":"learning","status":"live","apple":"6852364523","name":"Learn Math: Fractions to Calc","line":"School math from fractions to calculus, learned by touch: slide, aim and plot your answers."},
+  {"icon":"geography","cat":"learning","status":"live","apple":"6852699054","name":"Learn Geography: Map by Heart","line":"All 50 states and 197 countries, each one remembered by a picture. Then find them on a blank map."},
+  {"icon":"blackjack","cat":"learning","status":"review","name":"Learn Blackjack: Every Hand","line":"The right play for every hand, one decision at a time at the table. No real money."},
+  {"icon":"pool","cat":"learning","status":"review","name":"Learn Pool: 8-Ball & Billiards","line":"Aim, spin, position play and the rules of 8-ball, learned by taking the shot."},
+  {"icon":"draw","cat":"learning","status":"soon","name":"Learn to Draw: Stylus Lessons","line":"A drawing course you play with a stylus. Draw along, and get scored on every line."},
+  {"icon":"worldstage","cat":"strategy","status":"live","apple":"6851037266","name":"World Stage: Power & Payback","line":"Lead any real country, one decision at a time. Trade, build alliances, fight wars on the map and race your rival."},
+  {"icon":"company","cat":"strategy","status":"live","apple":"6852334680","name":"Run the Company: Business Game","line":"Be the CEO of a giant company for 10 years. Grow the stock, beat your rival and try not to get fired."},
+  {"icon":"kingdom","cat":"strategy","status":"live","apple":"6852707479","name":"Run the Kingdom: Medieval Sim","line":"Rule a medieval kingdom. Keep your word, build your deck, find the poisoner and hold the crown."},
+  {"icon":"footballgm","cat":"strategy","status":"review","name":"Run the Team: Football GM","line":"Run a football team: draft, trade, settle the fights and call the plays."},
+  {"icon":"philosophy","cat":"courses","status":"review","name":"Sisyphus: Learn Philosophy","line":"Stoicism, ethics, critical thinking and the big ideas, in short, clear lessons."},
+  {"icon":"business","cat":"courses","status":"review","name":"Tycoon: Learn Business","line":"Finance, marketing, pricing and strategy, learned by making the decisions yourself."},
+  {"icon":"markets","cat":"courses","status":"review","name":"Stock Market & Trading Course","line":"Stocks, trading, bonds, options and crypto, taught with real past prices and pretend money."},
+  {"icon":"twc","cat":"tools","status":"live","apple":"6847827638","name":"TWC Cost per SF","line":"Quick early cost per square foot for 42 building types."}
+ ]
+}

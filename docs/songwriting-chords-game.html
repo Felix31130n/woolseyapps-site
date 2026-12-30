@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Learn Songwriting: Play Free in Your Browser | Woolsey Studios</title>
+<meta name="description" content="Learn songwriting and chords by playing: notes, scales, rhythm, chords on piano and guitar, and the progressions behind hits. Play three records free, then get the app.">
+<link rel="canonical" href="https://www.woolseyapps.com/songwriting-chords-game">
+<meta property="og:title" content="Learn Songwriting: Play Free in Your Browser | Woolsey Studios">
+<meta property="og:description" content="Learn songwriting and chords by playing: notes, scales, rhythm, chords on piano and guitar, and the progressions behind hits. Play three records free, then get the app.">
+<link rel="icon" href="icons/basketball.webp">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap"><p><a href="./">← All apps</a></p><h1>Learn Songwriting &amp; Chords: play free in your browser</h1>
+<iframe src="play/songwriting.html" title="Learn Songwriting free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div class="info"><p>Learn how songs are built, one hands-on track at a time: the 12 notes, steps and the major scale. Records 1 to 3 are free to play right here. Get the app to keep going: rhythm, intervals, chords on piano and guitar, chord progressions, minor keys, melody and song shape.</p><h2>What you learn</h2><ul><li>The 12 notes, steps and the major scale</li><li>Rhythm and the beat</li><li>Intervals, and how chords are built</li><li>Chords on piano and guitar</li><li>Chord numbers and the loops behind hit songs</li><li>Minor keys, 7th chords and color chords</li><li>Melody, hooks, song shapes and key changes</li></ul><a class="btn" href="https://apps.apple.com/us/app/id6848919087">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p></div></div>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>
