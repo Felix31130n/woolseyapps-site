@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--edge);margin-top:56px;padding:22px 0 36px;font
 .stores .btn,.game .info .stores .btn{width:auto;max-width:none;margin:0;padding:11px 20px;font-weight:600;background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .stores a.btn:hover{opacity:.85;background:var(--fg)}
 .stores .soon{margin:0}
-[data-os=ios] .stores [data-os^=android],[data-os=android] .stores:has(a[data-os=android]) [data-os=ios]{display:none}
+[data-os=ios] .stores [data-os^=android],[data-os=android] .stores:has(a[data-os=android]) [data-os^=ios]{display:none}
 .appbox{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--edge);border-radius:22px;padding:20px;margin:26px 0}
 .appbox img,.playbox img{flex:none;width:76px;height:76px;border-radius:18px}
 .appbox h2{font-size:20px;margin:0 0 4px}

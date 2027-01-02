@@ -11,7 +11,8 @@
     if (info.ios && !(droid && info.play)) add(info.ios, droid ? 'Get it for iPhone' : 'Download on the App Store');
     if (info.play && !ios) add(info.play, 'Get it on Google Play');
     var note = !info.ios && !info.play ? 'This is the free part. The full app is coming soon to the App Store and Google Play.'
-      : droid && !info.play ? 'This is the free part. The Android app is coming soon.' : 'This is the free part. The rest is in the app.';
+      : droid && !info.play ? 'This is the free part. The Android app is coming soon.' 
+      : ios && !info.ios ? 'This is the free part. The iPhone app is coming soon.': 'This is the free part. The rest is in the app.';
     var p = document.createElement('p'); p.textContent = note; box.prepend(p); return box;
   }
   function fix() {

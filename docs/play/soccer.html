@@ -305,7 +305,7 @@ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');};</script>
   }
   /* not on a store yet: say so plainly, no links */
   const live = !!(C.ios || C.play);
-  const soonText = () => !live ? 'Coming soon to the App Store and Google Play.' : 'Android version coming soon to Google Play.';
+  const soonText = () => !live ? 'Coming soon to the App Store and Google Play.' : C.ios ? 'Android version coming soon to Google Play.' : 'iPhone version coming soon to the App Store.';
   const css = `
   :root{--wsw-h:46px}
   body{padding-top:var(--wsw-h)!important}
@@ -355,7 +355,7 @@ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');};</script>
     /* the unlock point: the web version sells nothing, it sends players to the stores */
     gateButtons() {
       return el('div', { class: 'wsw-gate' }, storeLinks('btn'),
-        !C.play ? el('p', { class: 'wsw-soon' }, soonText()) : null);
+        !C.play || !C.ios ? el('p', { class: 'wsw-soon' }, soonText()) : null);
     }
   };
   /* apps that build screens from HTML text leave an empty .wsw-slot (unlock point) or .wsw-end (finished level) to fill */

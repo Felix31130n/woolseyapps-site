@@ -635,7 +635,7 @@ body[data-v=practice] .icon.mnu{display:inline-flex}body[data-v=practice] #aa{di
   <button data-act="tab" data-v="arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21L12 3l8 18z"/><path d="M8 13h8"/></svg>Lanes</button>
 </nav>
 <script>window.WS_KIT={"app": "bowling", "theme": {"bg": "var(--bg)", "panel": "var(--panel)", "ink": "var(--ink)", "dim": "var(--dim)", "line": "var(--line)", "accent": "var(--neon)", "accentInk": "#2a0016", "fd": "var(--fd)", "fb": "var(--fb)", "good": "var(--good)", "bad": "var(--bad)"}};</script>
-<script>window.WSL_DEFAULT="en";window.WS_WEB={"app": "Learn to Bowl", "free": "Worlds 1 and 2", "ios": "", "play": ""};Object.assign(window.WS_WEB,{"ios": "", "play": "", "page": "/bowling/"});</script><script>/* Woolsey Studios web twin: the free part of an app, played in a browser on woolseyapps.com.
+<script>window.WSL_DEFAULT="en";window.WS_WEB={"app": "Learn to Bowl", "free": "Worlds 1 and 2", "ios": "", "play": ""};Object.assign(window.WS_WEB,{"ios": "", "play": "https://play.google.com/store/apps/details?id=com.woolseystudios.bowling&referrer=utm_source%3Dwoolseyapps%26utm_medium%3Dwebsite%26utm_campaign%3Dbowling", "page": "/bowling/"});</script><script>/* Woolsey Studios web twin: the free part of an app, played in a browser on woolseyapps.com.
    window.WS_WEB = {app, free, ios, play}. Adds one steady "get the app" bar at the top (never a pop-up),
    plus helpers the app calls at natural stops: WSWEB.levelEnd() and WSWEB.gateButtons(). */
 (function () {
@@ -658,7 +658,7 @@ body[data-v=practice] .icon.mnu{display:inline-flex}body[data-v=practice] #aa{di
   }
   /* not on a store yet: say so plainly, no links */
   const live = !!(C.ios || C.play);
-  const soonText = () => !live ? 'Coming soon to the App Store and Google Play.' : 'Android version coming soon to Google Play.';
+  const soonText = () => !live ? 'Coming soon to the App Store and Google Play.' : C.ios ? 'Android version coming soon to Google Play.' : 'iPhone version coming soon to the App Store.';
   const css = `
   :root{--wsw-h:46px}
   body{padding-top:var(--wsw-h)!important}
@@ -708,7 +708,7 @@ body[data-v=practice] .icon.mnu{display:inline-flex}body[data-v=practice] #aa{di
     /* the unlock point: the web version sells nothing, it sends players to the stores */
     gateButtons() {
       return el('div', { class: 'wsw-gate' }, storeLinks('btn'),
-        !C.play ? el('p', { class: 'wsw-soon' }, soonText()) : null);
+        !C.play || !C.ios ? el('p', { class: 'wsw-soon' }, soonText()) : null);
     }
   };
   /* apps that build screens from HTML text leave an empty .wsw-slot (unlock point) or .wsw-end (finished level) to fill */

@@ -27,6 +27,19 @@ ORDER = {"live": 0, "review": 1, "soon": 2}
 POLICY_DATE = "January 1, 2027"   # change only when the privacy words or the app list change
 MAIL = f'<a href="mailto:{STUDIO}">{STUDIO}</a>'
 
+def on(a, store):
+    """Is the app public on this store ("apple" or "play")? An app can be on one store before the other."""
+    return a["status"] == "live" and bool(a.get(store))
+
+def fresh(t, a):
+    """A sentence written while the app was waiting says where it is now."""
+    if a["status"] != "live":
+        return t
+    where = "on the App Store and Google Play" if on(a, "apple") and on(a, "play") else "on the App Store now and coming soon to Google Play" if on(a, "apple") else "on Google Play now and coming soon to the App Store"
+    t = re.sub(r"is coming soon to the App Store and Google Play", "is " + where, t)
+    t = re.sub(r"The full app is coming soon\.", "The full app is on " + ("the App Store" if on(a, "apple") else "Google Play") + ".", t)
+    return re.sub(r" Coming soon( to iPhone and Android)?\.$", "", t)
+
 def inline(t):
     """Plain text with [words](page-address) links."""
     return re.sub(r"\[([^\]]+)\]\(([a-z0-9-]+)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', h(t, quote=False))
@@ -42,8 +55,8 @@ def facts(slug):
         if slug == PAGE_OF[a["icon"]] and a["status"] == "live":
             kind = {"strategy": "GameApplication", "tools": "BusinessApplication"}.get(a["cat"], "EducationalApplication")
             out.append({"@context": "https://schema.org", "@type": "MobileApplication", "name": a["name"], "description": a["line"], "url": SITE + slug,
-                        "applicationCategory": kind, "operatingSystem": "iOS, Android" if a.get("play") else "iOS", "image": f'{SITE}icons/{a["icon"]}.webp',
-                        "installUrl": f'https://apps.apple.com/us/app/id{a["apple"]}', "author": home_,
+                        "applicationCategory": kind, "operatingSystem": ", ".join(n for n, k in (("iOS", "apple"), ("Android", "play")) if on(a, k)), "image": f'{SITE}icons/{a["icon"]}.webp',
+                        "installUrl": f'https://apps.apple.com/us/app/id{a["apple"]}' if on(a, "apple") else f'https://play.google.com/store/apps/details?id={a["play"]}', "author": home_,
                         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
         out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Woolsey Studios", "item": SITE},
@@ -56,6 +69,8 @@ def apple_url(a, slug):
 
 def page(slug, body, current="", cls=""):
     title, desc = meta[slug]
+    if slug in ICON:
+        desc = fresh(desc, next(a for a in apps if a["icon"] == ICON[slug]))
     def link(href, text, key):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{href}"{cur}>{text}</a>'
@@ -104,8 +119,8 @@ def store_buttons(a, slug):
     """Both stores on a computer; on a phone, only the one that phone can use (see STORE_JS)."""
     if a["status"] != "live":
         return '<p class="soon"><strong>Coming soon to the App Store and Google Play.</strong></p>'
-    out = f'<a class="btn buy" data-os="ios" href="{apple_url(a, slug)}">Download on the App Store</a>'
-    if a.get("play"):
+    out = f'<a class="btn buy" data-os="ios" href="{apple_url(a, slug)}">Download on the App Store</a>' if on(a, "apple") else '<p class="soon" data-os="ios-note">Coming soon to iPhone and iPad. It is on Android now.</p>'
+    if on(a, "play"):
         out += f'<a class="btn buy" data-os="android" href="{play_url(a, slug)}">Get it on Google Play</a>'
     else:
         out += '<p class="soon" data-os="android-note">Coming soon to Android. It is on iPhone and iPad now.</p>'
@@ -178,7 +193,7 @@ def own_page(a):
     desc = f'{name}, free in your browser. Nothing to install and no sign-in. {a["line"]}'
     get = "<span>App coming soon</span>"
     if live:
-        get = f'<a data-os="ios" href="{apple_url(a, a["icon"])}">App Store</a>'
+        get = f'<a data-os="ios" href="{apple_url(a, a["icon"])}">App Store</a>' if on(a, "apple") else '<span data-os="ios-note">iPhone app coming soon</span>'
         get += f'<a data-os="android" href="{play_url(a, a["icon"])}">Google Play</a>' if a.get("play") else '<span data-os="android-note">Android app coming soon</span>'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -206,8 +221,8 @@ h1{{font:inherit;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 .get span{{font-size:13px;color:#d5d6e0}}
 a:focus-visible{{outline:3px solid #7fd0ff;outline-offset:2px}}
 iframe{{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff;color-scheme:only light}}
-[data-os=ios] [data-os^=android],[data-os=android] .get:has(a[data-os=android]) [data-os=ios]{{display:none}}
-@media (max-width:640px){{.home b{{display:none}}.home i{{display:inline}}[data-os=android-note]{{display:none}}}}
+[data-os=ios] [data-os^=android],[data-os=android] .get:has(a[data-os=android]) [data-os^=ios]{{display:none}}
+@media (max-width:640px){{.home b{{display:none}}.home i{{display:inline}}html:not([data-os=ios]) [data-os=ios-note],[data-os=android-note]{{display:none}}}}
 @media (max-width:460px){{html:not([data-os]) body:has(a[data-os=android]) h1{{display:none}}.get{{margin-left:auto}}html:not([data-os]) .get a{{padding:0 11px;font-size:14px}}}}
 @media (max-height:480px){{header{{padding:2px 10px}}.home,.get a{{min-height:32px}}}}
 </style>
@@ -228,9 +243,8 @@ def play_files():
     for a in apps:
         if a["icon"] not in PLAY:
             continue
-        live = a["status"] == "live"
-        stores[a["icon"]] = {"ios": apple_url(a, a["icon"]).replace("&amp;", "&") if live else "",
-                             "play": play_url(a, a["icon"]).replace("&amp;", "&") if live and a.get("play") else ""}
+        stores[a["icon"]] = {"ios": apple_url(a, a["icon"]).replace("&amp;", "&") if on(a, "apple") else "",
+                             "play": play_url(a, a["icon"]).replace("&amp;", "&") if on(a, "play") else ""}
         f = OUT / "play" / f'{a["icon"]}.html'
         if f.exists():
             add = json.dumps({**stores[a["icon"]], "page": f'/{a["icon"]}/'})
@@ -253,8 +267,9 @@ def card(a, sec):
         badge = '<span class="badge live">Free in your browser</span>' if ready else '<span class="badge">Coming soon</span>'
         btn = f'<a class="btn go" href="{base}{a["icon"]}/">{START.get(a["cat"], "Play free")}</a>' if ready else ""
         if a["status"] == "live":
-            btn += f'<a class="btn" href="{apple_url(a, "home")}">Download on the App Store</a>'
-            btn += f'<a class="btn" href="{play_url(a)}">Get it on Google Play</a>' if a.get("play") else '<p class="soon">Coming soon to Google Play</p>'
+            btn += f'<a class="btn" href="{apple_url(a, "home")}">Download on the App Store</a>' if on(a, "apple") else ""
+            btn += f'<a class="btn" href="{play_url(a)}">Get it on Google Play</a>' if on(a, "play") else '<p class="soon">Coming soon to Google Play</p>'
+            btn += "" if on(a, "apple") else '<p class="soon">Coming soon to the App Store</p>'
         else:
             btn += '<p class="soon">Coming soon to the App Store and Google Play</p>'
     return f'''<article class="card"><img src="icons/{a["icon"]}.webp" alt="" width="76" height="76" loading="lazy">{badge}
@@ -378,7 +393,7 @@ def game(slug, g):
     mine = [s for s, p in GUIDES.items() if p["icon"] == g["icon"]]
     return page(slug, f'''<div class="wrap"><p><a href="./">← All apps</a></p><h1>{h(g["h1"])}</h1>
 <iframe src="play/{g["file"]}.html" title="{h(g["short"])} free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
-<div class="info doc guide"><p>{h(g["intro"])}</p>{app_box(a, slug, h(price_line(a)))}<h2>{h(g["head"])}</h2><ul>{items}</ul>{faq(GAME_FAQ[slug]) if slug in GAME_FAQ else ""}{related(mine)}</div></div>''' + STORE_JS, cls="game")
+<div class="info doc guide"><p>{h(fresh(g["intro"], a))}</p>{app_box(a, slug, h(price_line(a)))}<h2>{h(g["head"])}</h2><ul>{items}</ul>{faq(GAME_FAQ[slug]) if slug in GAME_FAQ else ""}{related(mine)}</div></div>''' + STORE_JS, cls="game")
 
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(home())
