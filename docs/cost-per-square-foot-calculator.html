@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Construction Cost per Square Foot Calculator, Free and Simple</title>
+<meta name="description" content="Work out cost per square foot from a total, or a building&#x27;s total from a cost per square foot, with contingency, general requirements and contractor&#x27;s fee.">
+<link rel="canonical" href="https://www.woolseyapps.com/cost-per-square-foot-calculator">
+<meta property="og:title" content="Construction Cost per Square Foot Calculator, Free and Simple">
+<meta property="og:description" content="Work out cost per square foot from a total, or a building&#x27;s total from a cost per square foot, with contingency, general requirements and contractor&#x27;s fee.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.woolseyapps.com/cost-per-square-foot-calculator"><meta property="og:site_name" content="Woolsey Studios">
+<meta property="og:image" content="https://www.woolseyapps.com/share/cost-per-square-foot-calculator.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/twc.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Woolsey Studios", "item": "https://www.woolseyapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Construction Cost per Square Foot Calculator, Free and Simple", "item": "https://www.woolseyapps.com/cost-per-square-foot-calculator"}]}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guidepage">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap doc guide"><p><a href="./">← All apps</a></p><h1>Construction cost per square foot calculator</h1><p class="lead">Turn a total into a cost per square foot, or a cost per square foot into a total. Add the markups that early budgets often forget.</p>
+<div class="tool" id="sf"><div class="opts"><label>I know <select data-i="mode"><option value="rate">the cost per square foot</option><option value="total">the total cost</option></select></label></div>
+<div class="fields"><label>Floor area (square feet)<input data-i="area" inputmode="numeric" value="4,000"></label><label><span class="lab"></span><input data-i="amt" inputmode="decimal" value="300"></label>
+<label>Contingency %<input data-i="c" inputmode="decimal" value="0"></label><label>General requirements %<input data-i="g" inputmode="decimal" value="0"></label><label>Contractor overhead and profit %<input data-i="p" inputmode="decimal" value="0"></label></div>
+<p class="call" aria-live="polite"></p><p class="say"></p></div>
+<script>(function(){var E=document.getElementById("sf"),f=function(k){return E.querySelector('[data-i="'+k+'"]')},n=function(k){var v=parseFloat(f(k).value.replace(/[^0-9.]/g,""));return isFinite(v)?v:0},m=function(x){return"$"+Math.round(x).toLocaleString("en-US")};
+function go(){var r=f("mode").value==="rate",a=n("area"),x=n("amt");E.querySelector(".lab").textContent=r?"Cost per square foot ($)":"Total cost ($)";
+var C=E.querySelector(".call"),S=E.querySelector(".say");if(!a||!x){C.textContent="Enter the area and the cost.";S.textContent="";return}
+var base=r?a*x:x,t=base*(1+n("c")/100)*(1+n("g")/100)*(1+n("p")/100);
+C.textContent=m(t)+" total · "+m(t/a)+" per sq ft";
+S.textContent=t===base?"Before any markups.":m(base)+" before markups, plus "+m(t-base)+" in markups. Each one is added on top of the one before."}
+E.oninput=E.onchange=function(e){if(e.target===f("mode")&&e.type==="change"){var a=n("area"),x=n("amt");if(a&&x)f("amt").value=f("mode").value==="rate"?Math.round(x/a*100)/100:Math.round(x*a).toLocaleString("en-US")}go()};go()})()</script>
+<h2>How to work out cost per square foot</h2><p>Divide the total cost by the floor area. A $1,200,000 building with 4,000 square feet costs $300 per square foot.</p><h2>What people leave out</h2><ul><li>Contingency: money for what you don't know yet</li><li>General requirements: supervision, temporary power, cleanup and other site costs</li><li>Overhead and profit for the general contractor</li><li>Site work, permits, design fees and land, which are often quoted separately</li></ul><h2>Why two quotes with the same number can differ</h2><p>One may include site work and the contractor's fee while the other doesn't. Ask what is included before you compare. Smaller buildings also cost more per square foot, because kitchens, bathrooms and equipment are spread over less floor.</p><p>Don't know what cost per square foot to use? The free <a href="cost-per-square-foot-app">TWC Cost per SF app</a> gives early numbers for 42 building types.</p><a class="playbox" href="cost-per-square-foot-app"><img src="icons/twc.webp" alt="" width="76" height="76" loading="lazy"><span><b>Learn it properly</b>TWC Cost per SF. Free. No ads, no subscription.</span></a><aside class="appbox"><img src="icons/twc.webp" alt="" width="76" height="76"><div><h2>TWC Cost per SF</h2><p>Free. No ads, no subscription.</p><div class="stores"><a class="btn buy" data-os="ios" href="https://apps.apple.com/us/app/id6847827638">Download on the App Store</a><a class="btn buy" data-os="android" href="https://play.google.com/store/apps/details?id=com.woolseystudios.costpersf&amp;referrer=utm_source%3Dwoolseyapps%26utm_medium%3Dwebsite%26utm_campaign%3Dcost-per-square-foot-calculator">Get it on Google Play</a></div></div></aside></div><script>(function(){var u=navigator.userAgent,d=document.documentElement;
+if(/Android/.test(u))d.dataset.os="android";else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.dataset.os="ios"})()</script>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>

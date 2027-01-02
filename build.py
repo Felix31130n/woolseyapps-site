@@ -1,7 +1,7 @@
 """Builds the Woolsey Studios site into docs/ (what gets served). Edit src/apps.json, then run: python3 build.py
    python3 build.py --preview DIR  writes home, support and privacy with .html links, for a private preview."""
 import re
-import json, shutil, sys, pathlib
+import json, shutil, sys, pathlib, urllib.parse
 from html import escape as h
 
 ROOT = pathlib.Path(__file__).parent
@@ -13,9 +13,45 @@ STUDIO = "woolseystudios@gmail.com"   # the public contact already shown on the 
 load = lambda n: json.loads((SRC / n).read_text())
 data, games, meta = load("apps.json"), load("games.json"), load("meta.json")
 apps = data["apps"]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(SRC))
+from pages_apps import APPS            # a page for each app without a browser game
+from pages_guides import GUIDES, GAME_FAQ   # question pages and free tools; the questions under each game
+from pictures import SVG
+APPLE_PT = data.get("apple_pt", "")    # App Store Connect's campaign provider number; empty = plain store links
+meta.update({s: [p["title"], p["desc"]] for s, p in [*APPS.items(), *GUIDES.items()]})
+ICON = {**{s: g["icon"] for s, g in games.items()}, **{s: p["icon"] for s, p in [*APPS.items(), *GUIDES.items()]}}
+PAGE_OF = {**{g["icon"]: s for s, g in games.items()}, **{p["icon"]: s for s, p in APPS.items()}}   # app -> its own page
 ORDER = {"live": 0, "review": 1, "soon": 2}
 POLICY_DATE = "January 1, 2027"   # change only when the privacy words or the app list change
 MAIL = f'<a href="mailto:{STUDIO}">{STUDIO}</a>'
+
+def inline(t):
+    """Plain text with [words](page-address) links."""
+    return re.sub(r"\[([^\]]+)\]\(([a-z0-9-]+)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', h(t, quote=False))
+
+def facts(slug):
+    """What the page is, in the form search engines read (schema.org)."""
+    home_ = {"@type": "Organization", "name": "Woolsey Studios", "url": SITE, "logo": SITE + "icons/basketball.webp"}
+    out = []
+    if slug == "":
+        out = [{"@context": "https://schema.org", **home_}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Woolsey Studios", "url": SITE}]
+    elif slug in ICON:
+        a = next(a for a in apps if a["icon"] == ICON[slug])
+        if slug == PAGE_OF[a["icon"]] and a["status"] == "live":
+            kind = {"strategy": "GameApplication", "tools": "BusinessApplication"}.get(a["cat"], "EducationalApplication")
+            out.append({"@context": "https://schema.org", "@type": "MobileApplication", "name": a["name"], "description": a["line"], "url": SITE + slug,
+                        "applicationCategory": kind, "operatingSystem": "iOS, Android" if a.get("play") else "iOS", "image": f'{SITE}icons/{a["icon"]}.webp',
+                        "installUrl": f'https://apps.apple.com/us/app/id{a["apple"]}', "author": home_,
+                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
+        out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Woolsey Studios", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": meta[slug][0].split(":")[0], "item": SITE + slug}]})
+    return "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in out)
+
+def apple_url(a, slug):
+    u = f'https://apps.apple.com/us/app/id{a["apple"]}'
+    return u + f'?pt={APPLE_PT}&amp;ct={("web-" + (slug or "home"))[:30]}&amp;mt=8' if APPLE_PT else u
 
 def page(slug, body, current="", cls=""):
     title, desc = meta[slug]
@@ -34,8 +70,11 @@ def page(slug, body, current="", cls=""):
 <link rel="canonical" href="{SITE}{slug}">
 <meta property="og:title" content="{h(title)}">
 <meta property="og:description" content="{h(desc)}">
-<link rel="icon" href="icons/basketball.webp">
-<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE}{slug}"><meta property="og:site_name" content="Woolsey Studios">
+<meta property="og:image" content="{SITE}share/{slug or "home"}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/{ICON.get(slug, "basketball")}.webp">
+{facts(slug)}<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="{cls}">
@@ -56,8 +95,74 @@ m.addEventListener("change",label);label()}})();
 </html>
 '''
 
-def play_url(a):
-    return f'https://play.google.com/store/apps/details?id={a["play"]}'
+def play_url(a, slug="home"):
+    """The page's name goes along, so Google Play can say in totals which page led to a download."""
+    return f'https://play.google.com/store/apps/details?id={a["play"]}&amp;referrer=' + urllib.parse.quote(f"utm_source=woolseyapps&utm_medium=website&utm_campaign={slug or 'home'}", safe="")
+
+def store_buttons(a, slug):
+    """Both stores on a computer; on a phone, only the one that phone can use (see STORE_JS)."""
+    if a["status"] != "live":
+        return '<p class="soon"><strong>Coming soon to the App Store and Google Play.</strong></p>'
+    out = f'<a class="btn buy" data-os="ios" href="{apple_url(a, slug)}">Download on the App Store</a>'
+    if a.get("play"):
+        out += f'<a class="btn buy" data-os="android" href="{play_url(a, slug)}">Get it on Google Play</a>'
+    else:
+        out += '<p class="soon" data-os="android-note">Coming soon to Android. It is on iPhone and iPad now.</p>'
+    return f'<div class="stores">{out}</div>'
+
+STORE_JS = """<script>(function(){var u=navigator.userAgent,d=document.documentElement;
+if(/Android/.test(u))d.dataset.os="android";else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.dataset.os="ios"})()</script>"""
+
+def blocks(body):
+    out = []
+    for kind, v in body:
+        if kind in ("h2", "h3"): out.append(f"<{kind}>{h(v, quote=False)}</{kind}>")
+        elif kind == "p": out.append(f"<p>{inline(v)}</p>")
+        elif kind == "ul": out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in v) + "</ul>")
+        elif kind == "table":
+            out.append('<div class="tbl"><table><thead><tr>' + "".join(f"<th>{h(c)}</th>" for c in v[0]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{h(c, quote=False)}</td>" for c in r) + "</tr>" for r in v[1:]) + "</tbody></table></div>")
+        elif kind == "morse":
+            codes = re.search(r"var M=(\{.*?\}),B=", (SRC / "tools/morse.html").read_text())[1]
+            pairs = re.findall(r'(?:^|[{,])"?([A-Z0-9])"?:"([.-]+)"', codes)
+            pairs.sort(key=lambda p: (p[0].isdigit(), p[0]))
+            out.append('<div class="abc">' + "".join(f'<div><b>{k}</b><span>{c.replace(".", "•").replace("-", "–")}</span></div>' for k, c in pairs) + "</div>")
+    return "".join(out)
+
+def faq(qa):
+    return "<h2>Common questions</h2>" + "".join(f"<h3>{h(q, quote=False)}</h3><p>{inline(a)}</p>" for q, a in qa)
+
+def label(slug):
+    return APPS[slug]["nav"] if slug in APPS else GUIDES[slug]["nav"] if slug in GUIDES else games[slug]["short"] + " (play free)"
+
+def related(slugs):
+    return '<h2>Keep going</h2><ul class="rel">' + "".join(f'<li><a href="{s}">{h(label(s))}</a></li>' for s in slugs) + "</ul>" if slugs else ""
+
+def app_box(a, slug, line):
+    return f'''<aside class="appbox"><img src="icons/{a["icon"]}.webp" alt="" width="76" height="76"><div><h2>{h(a["name"])}</h2><p>{line}</p>{store_buttons(a, slug)}</div></aside>'''
+
+def price_line(a):
+    sec = next(s for s in data["sections"] if s["id"] == a["cat"])
+    return {"courses": "Parts 1 to 3 are free, then $19.99 once for the rest.", "tools": "Free."}.get(a["cat"], "Free to start, one $1.99 unlock.") + " No ads, no subscription."
+
+def shots(icon, name):
+    got = sorted((SRC / "shots").glob(f"{icon}-*.webp"))
+    return '<div class="shots">' + "".join(f'<img src="shots/{f.name}" alt="{h(name)} app, picture {i} of {len(got)}" width="360" height="{json.loads((SRC / "shots/sizes.json").read_text())[f.name]}" loading="lazy">' for i, f in enumerate(got, 1)) + "</div>" if got else ""
+
+def app_page(slug, p):
+    a = next(a for a in apps if a["icon"] == p["icon"])
+    guides = [s for s, g in GUIDES.items() if g["icon"] == p["icon"] and s not in p["rel"]]
+    return page(slug, f'''<div class="wrap doc guide"><p><a href="./">← All apps</a></p><h1>{h(p["h1"], quote=False)}</h1><p class="lead">{h(p["intro"], quote=False)}</p>
+{app_box(a, slug, h(price_line(a)))}{shots(a["icon"], a["name"])}{blocks(p["body"])}{faq(p["faq"])}{related(guides + p["rel"])}</div>''' + STORE_JS, cls="guidepage")
+
+def guide(slug, p):
+    a = next(a for a in apps if a["icon"] == p["icon"])
+    g = games.get(p["game"])
+    tool = (SRC / "tools" / f'{p["tool"]}.html').read_text() if p.get("tool") else ""
+    pic = f'<figure>{SVG[p["svg"]]}</figure>' if p.get("svg") else ""
+    go = f'''<a class="playbox" href="{p["game"]}"><img src="icons/{a["icon"]}.webp" alt="" width="76" height="76" loading="lazy"><span><b>{"Practice it in a free game" if g else "Learn it properly"}</b>{h(g["short"]) + ", free in your browser. Nothing to install." if g else h(a["name"]) + ". " + h(price_line(a))}</span></a>'''
+    return page(slug, f'''<div class="wrap doc guide"><p><a href="./">← All apps</a></p><h1>{h(p["h1"], quote=False)}</h1><p class="lead">{h(p["intro"], quote=False)}</p>
+{tool}{pic}{go if not tool else ""}{blocks(p["body"])}{go if tool else ""}{app_box(a, slug, h(price_line(a)))}{related([s for s in p["rel"] if s != p["game"]])}</div>''' + STORE_JS, cls="guidepage")
 
 def card(a, sec):
     if a.get("web"):   # a free app that runs on this site
@@ -65,14 +170,20 @@ def card(a, sec):
         btn = f'<a class="btn" href="{SITE if preview else ""}{a["web"]}">Open the app</a>'
     elif a["status"] == "live":
         badge = f'<span class="badge live">{"On both app stores" if a.get("play") else "On the App Store"}</span>'
-        btn = f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a>'
+        btn = f'<a class="btn" href="{apple_url(a, "home")}">Download on the App Store</a>'
         if a.get("play"):
             btn += f'<a class="btn" style="margin-top:8px" href="{play_url(a)}">Get it on Google Play</a>'
     else:
         badge = f'<span class="badge">{"In store review" if a["status"] == "review" else "Coming soon"}</span>'
         btn = '<span class="btn">Coming soon</span>'
     return f'''<article class="card"><img src="icons/{a["icon"]}.webp" alt="" width="76" height="76" loading="lazy">{badge}
-<h3>{h(a["name"])}</h3><p>{h(a["line"])}</p><p class="price">{h(a.get("price", sec["price"]))}</p>{btn}</article>'''
+<h3>{h(a["name"]) if a["icon"] not in PAGE_OF or preview else f'<a href="{PAGE_OF[a["icon"]]}">{h(a["name"])}</a>'}</h3><p>{h(a["line"])}</p><p class="price">{h(a.get("price", sec["price"]))}</p>{btn}</article>'''
+
+def guides_home():
+    tools = "".join(f'<li><a href="{s}">{h(p["nav"])}</a></li>' for s, p in GUIDES.items() if p.get("tool"))
+    qs = "".join(f'<li><a href="{s}">{h(p["nav"])}</a></li>' for s, p in GUIDES.items() if not p.get("tool"))
+    return f'''<section id="guides"><div class="wrap"><h2>Free tools and quick answers</h2><p class="sub">No sign-in and nothing to install.</p>
+<div class="links"><div><h3>Free tools</h3><ul>{tools}</ul></div><div><h3>Quick answers</h3><ul class="cols">{qs}</ul></div></div></div></section>'''
 
 def home():
     secs, jumps = [], []
@@ -95,6 +206,7 @@ def home():
 <div class="jump">{"".join(jumps)}</div></div><div class="icons">{icons}</div></div>
 <div class="wrap free"><h2>Play free in your browser</h2><p>No download needed. Try the free part of each game right here, then keep going in the app.</p><div class="row">{tiles}</div></div>
 {"".join(secs)}
+{"" if preview else guides_home()}
 <div class="wrap facts">
 <div><h3>Free to start</h3><p>Every game opens free. One $1.99 unlock opens the rest, forever. Courses open the first 3 parts free, then $19.99 once. No subscriptions.</p></div>
 <div><h3>No ads, no sign-in</h3><p>Your progress stays on your phone. Nothing to sign up for.</p></div>
@@ -127,6 +239,7 @@ def privacy():
      ("Read to me", "The Read to me button reads the screen out loud using the voice built into your device. Woolsey Studios receives nothing from it."),
      ("Purchases", "The one-time unlock is sold through Google Play or the App Store. Payment is handled entirely by Google or Apple. Woolsey Studios never sees your payment details, name or email address."),
      ("Links to other apps", 'The "More apps" page lists other Woolsey Studios apps. Tapping one opens its store page. Nothing is sent from the game when you do.'),
+     ("Store buttons on this website", "A store button carries the name of the page it is on. Apple and Google use it to tell us, in totals only, how many downloads came from each page. It says nothing about who you are. The website itself counts no visitors and sets no cookies."),
      ("Grief Support (on this website)", 'The free grief app at woolseyapps.com/grief saves what you write, and any photo you add, in your own browser on your own device. None of it is sent to Woolsey Studios or anyone else, and this site counts no visitors. A text or email you choose to send goes through your own phone. "Delete everything" inside the app removes what it saved. The site is hosted by GitHub, which, like any web host, receives your IP address when a page loads.'),
      ("Audience", "The games are made for adults: parents learning their kids' sports and adults taking up a new hobby or skill. They are written in plain language so anyone can follow them. They are not directed to children and collect no information from anyone."),
      ("Changes", "If this policy changes, the new version will be posted at this same address with a new effective date."),
@@ -147,7 +260,7 @@ def short_page(a, slug):
 <meta name="color-scheme" content="light dark">
 <title>{h(a["name"])}</title>
 <meta name="description" content="{h(a["line"])}">
-<link rel="canonical" href="{SITE}{slug}/">
+<link rel="canonical" href="{SITE}{PAGE_OF[a["icon"]]}">
 <script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))location.replace("{store}");</script>
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="../style.css">
@@ -183,14 +296,11 @@ def grief_page():
 
 def game(slug, g):
     a = next(a for a in apps if a["icon"] == g["icon"])
-    gp = f'<a class="btn" href="{play_url(a)}">Get it on Google Play</a>' if a.get("play") else ""
-    android = "" if a.get("play") else " Android version coming soon."
-    after = (f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a>{gp}<p>Free to start, one $1.99 unlock. No ads, no subscription.{android}</p>'
-             if a["status"] == "live" else "<p>Coming soon to the App Store and Google Play. Free to start, one $1.99 unlock. No ads, no subscription.</p>")
     items = "".join(f"<li>{h(x)}</li>" for x in g["list"])
+    mine = [s for s, p in GUIDES.items() if p["icon"] == g["icon"]]
     return page(slug, f'''<div class="wrap"><p><a href="./">← All apps</a></p><h1>{h(g["h1"])}</h1>
 <iframe src="play/{g["file"]}.html" title="{h(g["short"])} free game" allow="fullscreen; autoplay" allowfullscreen></iframe>
-<div class="info"><p>{h(g["intro"])}</p><h2>{h(g["head"])}</h2><ul>{items}</ul>{after}</div></div>''', cls="game")
+<div class="info doc guide"><p>{h(g["intro"])}</p>{app_box(a, slug, h(price_line(a)))}<h2>{h(g["head"])}</h2><ul>{items}</ul>{faq(GAME_FAQ[slug]) if slug in GAME_FAQ else ""}{related(mine)}</div></div>''' + STORE_JS, cls="game")
 
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(home())
@@ -205,6 +315,12 @@ if not preview:
     shutil.copytree(SRC / "play", OUT / "play", dirs_exist_ok=True)
     for slug, g in games.items():
         (OUT / f"{slug}.html").write_text(game(slug, g))
+    for slug, p in APPS.items():
+        (OUT / f"{slug}.html").write_text(app_page(slug, p))
+    for slug, p in GUIDES.items():
+        (OUT / f"{slug}.html").write_text(guide(slug, p))
+    for d in ("shots", "share"):
+        shutil.copytree(SRC / d, OUT / d, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.json"))
     for icon, slug in SHORT.items():
         a = next(a for a in apps if a["icon"] == icon)
         (OUT / slug).mkdir(exist_ok=True)

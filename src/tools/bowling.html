@@ -1,0 +1,28 @@
+<div class="tool" id="bw"><div class="bwrow" role="group" aria-label="Scorecard"></div>
+<p class="say" aria-live="polite"></p><div class="keys"></div>
+<div class="tbtns"><button type="button" class="tb" data-a="undo">Undo</button><button type="button" class="tb" data-a="new">New game</button></div></div>
+<script>(function(){var R=[],E=document.getElementById("bw"),q=function(s){return E.querySelector(s)};
+function play(r){var f=[],i=0;for(var n=0;n<10;n++){var a=r[i],b=r[i+1],c=r[i+2],o={b:[],done:false,s:null};
+if(a===undefined){f.push(o);continue}
+if(n<9){if(a===10){o.b=[10];o.done=true;if(b!==undefined&&c!==undefined)o.s=10+b+c;i+=1}
+else{o.b=[a];if(b!==undefined){o.b.push(b);o.done=true;if(a+b<10)o.s=a+b;else if(c!==undefined)o.s=10+c}i+=2}}
+else{o.b=r.slice(i,i+3);var need=(a===10||(b!==undefined&&a+b===10))?3:2;o.done=o.b.length>=need;if(o.done)o.s=o.b.reduce(function(x,y){return x+y},0)}
+f.push(o)}return f}
+function up(r){var f=play(r);for(var n=0;n<10;n++){if(!f[n].done){var b=f[n].b;if(!b.length)return{n:n,left:10};
+if(n<9)return{n:n,left:10-b[0]};
+if(b.length===1)return{n:n,left:b[0]===10?10:10-b[0]};
+return{n:n,left:b[0]===10&&b[1]!==10?10-b[1]:10}}}return null}
+function total(r){var t=0,f=play(r);for(var n=0;n<10;n++){if(f[n].s===null)return t;t+=f[n].s}return t}
+function best(){var r=R.slice(),u;while(u=up(r))r.push(u.left);return total(r)}
+function marks(o,n){var out=[];o.b.forEach(function(v,k){var p=o.b[k-1];
+var spare=k>0&&v+p===10&&p!==10&&(n<9||k===1||(k===2&&o.b[0]===10));
+out.push(spare?"/":v===10?"X":v===0?"–":v)});return out}
+function draw(){var f=play(R),t=0,ok=true,u=up(R),h="";
+f.forEach(function(o,n){if(o.s===null)ok=false;else if(ok)t+=o.s;
+h+='<div class="fr'+(u&&u.n===n?" now":"")+'"><i>'+(n+1)+'</i><b>'+(marks(o,n).join(" ")||"&nbsp;")+'</b><strong>'+(ok&&o.s!==null?t:"&nbsp;")+'</strong></div>'});
+q(".bwrow").innerHTML=h;
+q(".say").textContent=u?"Frame "+(u.n+1)+". Tap the pins you knocked down. Best possible score: "+best()+".":"Final score: "+total(R)+".";
+var k="";if(u)for(var i=0;i<=u.left;i++)k+='<button type="button" data-p="'+i+'">'+(i===u.left?(u.left===10?"10 Strike":i+(i?" Spare":"")):i)+'</button>';
+q(".keys").innerHTML=k}
+E.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.p)R.push(+b.dataset.p);else if(b.dataset.a==="undo")R.pop();else R=[];draw()};
+window.__bowl={total:total,play:play};draw()})()</script>

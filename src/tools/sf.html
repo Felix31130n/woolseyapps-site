@@ -1,0 +1,11 @@
+<div class="tool" id="sf"><div class="opts"><label>I know <select data-i="mode"><option value="rate">the cost per square foot</option><option value="total">the total cost</option></select></label></div>
+<div class="fields"><label>Floor area (square feet)<input data-i="area" inputmode="numeric" value="4,000"></label><label><span class="lab"></span><input data-i="amt" inputmode="decimal" value="300"></label>
+<label>Contingency %<input data-i="c" inputmode="decimal" value="0"></label><label>General requirements %<input data-i="g" inputmode="decimal" value="0"></label><label>Contractor overhead and profit %<input data-i="p" inputmode="decimal" value="0"></label></div>
+<p class="call" aria-live="polite"></p><p class="say"></p></div>
+<script>(function(){var E=document.getElementById("sf"),f=function(k){return E.querySelector('[data-i="'+k+'"]')},n=function(k){var v=parseFloat(f(k).value.replace(/[^0-9.]/g,""));return isFinite(v)?v:0},m=function(x){return"$"+Math.round(x).toLocaleString("en-US")};
+function go(){var r=f("mode").value==="rate",a=n("area"),x=n("amt");E.querySelector(".lab").textContent=r?"Cost per square foot ($)":"Total cost ($)";
+var C=E.querySelector(".call"),S=E.querySelector(".say");if(!a||!x){C.textContent="Enter the area and the cost.";S.textContent="";return}
+var base=r?a*x:x,t=base*(1+n("c")/100)*(1+n("g")/100)*(1+n("p")/100);
+C.textContent=m(t)+" total · "+m(t/a)+" per sq ft";
+S.textContent=t===base?"Before any markups.":m(base)+" before markups, plus "+m(t-base)+" in markups. Each one is added on top of the one before."}
+E.oninput=E.onchange=function(e){if(e.target===f("mode")&&e.type==="change"){var a=n("area"),x=n("amt");if(a&&x)f("amt").value=f("mode").value==="rate"?Math.round(x/a*100)/100:Math.round(x*a).toLocaleString("en-US")}go()};go()})()</script>

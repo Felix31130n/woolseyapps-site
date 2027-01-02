@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Free Pickleball Score Keeper: Tracks the Score and Who Serves</title>
+<meta name="description" content="A free pickleball score keeper for your phone. Tap who won the rally and it tracks the score, the server number and side outs, for singles or doubles.">
+<link rel="canonical" href="https://www.woolseyapps.com/pickleball-score-keeper">
+<meta property="og:title" content="Free Pickleball Score Keeper: Tracks the Score and Who Serves">
+<meta property="og:description" content="A free pickleball score keeper for your phone. Tap who won the rally and it tracks the score, the server number and side outs, for singles or doubles.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.woolseyapps.com/pickleball-score-keeper"><meta property="og:site_name" content="Woolsey Studios">
+<meta property="og:image" content="https://www.woolseyapps.com/share/pickleball-score-keeper.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/pickleball.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Woolsey Studios", "item": "https://www.woolseyapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Free Pickleball Score Keeper", "item": "https://www.woolseyapps.com/pickleball-score-keeper"}]}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guidepage">
+<header><div class="wrap"><a class="brand" href="./">Woolsey Studios</a>
+<nav><a href="./">Home</a><a href="support">Support</a><a href="privacy">Privacy</a><button id="theme" type="button"></button></nav></div></header>
+<main>
+<div class="wrap doc guide"><p><a href="./">← All apps</a></p><h1>Pickleball score keeper</h1><p class="lead">Tap the side that won the rally. The score keeper works out the points, the server number and when the serve goes over, and shows what to call before the next serve.</p>
+<div class="tool" id="pb"><div class="opts"><label>Game <select data-o="d"><option value="2">Doubles</option><option value="1">Singles</option></select></label>
+<label>Scoring <select data-o="r"><option value="s">Side-out</option><option value="r">Rally</option></select></label>
+<label>Play to <select data-o="to"><option>11</option><option>15</option><option>21</option></select></label></div>
+<p class="call" aria-live="polite"></p><div class="two"><button type="button" data-t="0"></button><button type="button" data-t="1"></button></div>
+<p class="say"></p><div class="tbtns"><button type="button" class="tb" data-a="undo">Undo</button><button type="button" class="tb" data-a="new">New game</button></div></div>
+<script>(function(){var E=document.getElementById("pb"),q=function(s){return E.querySelector(s)},o={d:"2",r:"s",to:"11"},S,H;
+function start(){S={p:[0,0],t:0,n:o.d==="2"?2:1,x:0};H=[];draw()}
+function over(){var a=S.p[0],b=S.p[1];return Math.max(a,b)>=+o.to&&Math.abs(a-b)>=2?(a>b?0:1):null}
+function win(w){if(over()!==null)return;H.push(JSON.stringify(S));
+if(o.r==="r"){S.p[w]++;S.t=w;S.n=1}
+else if(w===S.t){S.p[w]++;S.x=1-S.x}else if(o.d==="2"&&S.n===1){S.n=2;S.x=1-S.x}else{S.t=1-S.t;S.n=1;S.x=0}draw()}
+function draw(){var w=over(),nm=["Us","Them"],dbl=o.d==="2"&&o.r==="s";
+[0,1].forEach(function(i){q('[data-t="'+i+'"]').innerHTML="<i>"+nm[i]+(S.t===i&&w===null?" · serving":"")+"</i><b>"+S.p[i]+"</b><span>Tap if "+(i?"they":"we")+" won the rally</span>";q('[data-t="'+i+'"]').className=S.t===i&&w===null?"on":"";q('[data-t="'+i+'"]').disabled=w!==null});
+q(".call").textContent=w!==null?nm[w]+" won "+S.p[w]+" to "+S.p[1-w]:S.p[S.t]+" – "+S.p[1-S.t]+(dbl?" – "+S.n:"");
+q(".say").textContent=w!==null?"Tap New game to play again.":"Call this before the serve. Serve from the "+((dbl?S.x:S.p[S.t]%2)?"left":"right")+" side."}
+E.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.t)win(+b.dataset.t);else if(b.dataset.a==="undo"){if(H.length){S=JSON.parse(H.pop());draw()}}else start()};
+E.onchange=function(e){o[e.target.dataset.o]=e.target.value;start()};start()})()</script>
+<h2>How to use it</h2><ul><li>Pick doubles or singles, and the score you play to</li><li>Tap the team that won each rally</li><li>Read the big numbers out loud before you serve</li><li>Made a mistake? Tap Undo</li></ul><h2>Why didn't my tap add a point?</h2><p>In side-out scoring only the serving team can score. If the other team wins the rally, the serve moves on instead. Choose rally scoring if your group gives a point for every rally.</p><p>New to the three numbers? Read <a href="how-pickleball-scoring-works">how pickleball scoring works</a>.</p><a class="playbox" href="pickleball-rules-game"><img src="icons/pickleball.webp" alt="" width="76" height="76" loading="lazy"><span><b>Practice it in a free game</b>Learn Pickleball, free in your browser. Nothing to install.</span></a><aside class="appbox"><img src="icons/pickleball.webp" alt="" width="76" height="76"><div><h2>Learn Pickleball Rules &amp; Score</h2><p>Free to start, one $1.99 unlock. No ads, no subscription.</p><div class="stores"><a class="btn buy" data-os="ios" href="https://apps.apple.com/us/app/id6850498178">Download on the App Store</a><p class="soon" data-os="android-note">Coming soon to Android. It is on iPhone and iPad now.</p></div></div></aside><h2>Keep going</h2><ul class="rel"><li><a href="how-pickleball-scoring-works">Pickleball scoring</a></li><li><a href="pickleball-kitchen-rule">Pickleball kitchen rule</a></li></ul></div><script>(function(){var u=navigator.userAgent,d=document.documentElement;
+if(/Android/.test(u))d.dataset.os="android";else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.dataset.os="ios"})()</script>
+</main>
+<footer><div class="wrap">© 2026 Woolsey Studios · <a href="mailto:woolseystudios@gmail.com">woolseystudios@gmail.com</a> · <a href="support">Support</a> · <a href="privacy">Privacy policy</a></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)");
+function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}
+function label(){b.textContent=dark()?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")}
+b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
+m.addEventListener("change",label);label()})();
+</script>
+</body>
+</html>
