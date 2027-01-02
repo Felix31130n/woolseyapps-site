@@ -10043,7 +10043,7 @@ const ACT = {
     if (!v || !(window.crypto && crypto.subtle)) return;
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(buf => {
       const hex = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
-      if (hex === '5be82a782462ee8a9fac85fee810956a26bc72b059c74131e8ac837a6f030a4c') { S.unlocked = true; save(); go('home'); toast('Review code accepted. The full game is unlocked.'); }
+      if (hex === 'none') { S.unlocked = true; save(); go('home'); toast('Review code accepted. The full game is unlocked.'); }
       else { $('#rmsg').textContent = 'That code did not work.'; $('#rvin').value = ''; }
     });
   },

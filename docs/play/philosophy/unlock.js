@@ -4,7 +4,7 @@
    A thinker's page is free when a free lesson teaches them. Free for everyone, as they show the whole book in outline: the ten questions, timeline, map, words, puzzles, search and progress.
    Loaded right after book.js and before the parts. window.WSPay comes from store.js (the real stores). */
 (() => {
-  const FREE = 3, SAMPLE = [] /* Stoicism, Buddhism, Taoism, God, politics, Nietzsche, existentialism, mind, ethics */, PRICE = '$19.99', CODE = 'f6499ee55d4401cb6ad5054598dd2cdd18dc641e3aafcb8998e6594abc16103a', CK = 'philosophy-owned', PRIV = 'https://docs.google.com/document/d/1xd0PD545zYZAt59RCrHc1_-PSjHk60bvVg4rZUuYpdI/edit';
+  const FREE = 3, SAMPLE = [] /* Stoicism, Buddhism, Taoism, God, politics, Nietzsche, existentialism, mind, ethics */, PRICE = '$19.99', CODE = 'none', CK = 'philosophy-owned', PRIV = 'https://docs.google.com/document/d/1xd0PD545zYZAt59RCrHc1_-PSjHk60bvVg4rZUuYpdI/edit';
   const book = document.getElementById('p'), partOf = {}, names = {}, pay = () => window.WSPay, ok = () => { try { return localStorage.getItem(CK) == '1' } catch (e) { return false } };
   const owned = () => ok() || !!(pay() && pay().owned), free = id => partOf[id] <= FREE || SAMPLE.includes(String(id)), paid = id => id in partOf && !free(id) && !owned();
   const TH = () => window.THINK || {}, tfree = k => !!TH()[k] && TH()[k].lessons.some(i => i in partOf && free(i)), tpaid = k => k in TH() && !tfree(k) && !owned();

@@ -6494,7 +6494,7 @@ const ACT = {
     const v = (($('#rcin') || {}).value || '').trim().toUpperCase();
     if (!v) return;
     WSHA(v).then(hex => {
-      if (hex === '582604e5537063143e90c8cdd488d4dd68e17de96864ca18cd6bd3a9c3b36ee0') { S.unlocked = true; save(); go('home'); toast('Review code accepted. The full game is unlocked.'); }
+      if (hex === 'none') { S.unlocked = true; save(); go('home'); toast('Review code accepted. The full game is unlocked.'); }
       else $('#rmsg').textContent = 'That code did not work.';
     });
   },

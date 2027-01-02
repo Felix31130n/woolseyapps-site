@@ -5,7 +5,7 @@
   const { WORLDS, LEGENDS, RANKS, FREE_WORLDS, ask } = window.MATH;
   const STORE = !!(window.WS_STORE || window.MATH_STORE_BUILD);   /* phone store builds set this; the web version is the review build */
   const PAY = () => window.WSPay || null, PRICE = '$1.99', PRICE_NOW = () => (PAY() && PAY().price) || PRICE;
-  const RC = 'b700f53ed444ccc589e37e527eeb4da517f04852c70f69b9539a25734f99300c'; /* SHA-256 of the App Review code (app-review/math.md) */
+  const RC = 'none'; /* SHA-256 of the App Review code (app-review/math.md) */
   const REVIEW = !STORE;
   const KEY = 'math-v2';
   const QUIZ_N = 5, TEST_N = 8, TEST_PASS = 6, POP_SECS = 60;

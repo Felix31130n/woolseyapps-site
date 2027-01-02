@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 const K = window.K, A = K.App, btn = K.btn, get = A.get, put = A.put, REC = 'kingsword_records_v1', OWN = 'kingsword_owned', LOCKT = 'kingsword_locktest';
-const NAME = 'Run the Kingdom', STORE = !!window.WS_STORE, WEB = 'https://woolseyapps.com', CODE = '9f85c2ad7eb30f3b3613b86ada915abac2cf64bde19d243bd78a972510d9dd50';
+const NAME = 'Run the Kingdom', STORE = !!window.WS_STORE, WEB = 'https://woolseyapps.com', CODE = 'none';
 const PAY = () => window.WSPay || null, price = () => (PAY() && PAY().price) || '$1.99';
 const owned = () => STORE ? get(OWN) === 1 : get(LOCKT) !== 1, done = () => { const r = get(REC); return !!(r && r.names && Object.keys(r.names).length); };
 let paying = 0, taps = 0, from = null;

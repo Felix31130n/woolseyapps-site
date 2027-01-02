@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 const A = () => window.APP, { h, UPS, best } = window.BJ, BR = window.BR, { Chart } = window.BP, STORE = !!window.WS_STORE, PRICE = '$1.99', PAY = () => window.WSPay || null, price = () => (PAY() && PAY().price) || PRICE;
-const RC = '438af80a0b7f5726507bf091df1c3c8af35d1b8acb17f750fa019d8ef6422ac9'; /* fingerprint of the code the stores' reviewers get */
+const RC = 'none'; /* fingerprint of the code the stores' reviewers get */
 const FREE_PARTS = 2, FREE_ART = ['play', 'moves', 'splits', 'cant', 'pays', 'read', 'manners', 'edge', 'ins', 'words', 'real', 'safe'], FREE_GAME = ['table', 'sums'];
 const full = () => !(STORE || A().S.set.locks) || !!A().S.set.owned;
 const open = { part: n => full() || n <= FREE_PARTS, art: id => full() || FREE_ART.includes(id), game: id => full() || FREE_GAME.includes(id) };

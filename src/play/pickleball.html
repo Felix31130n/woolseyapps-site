@@ -3053,7 +3053,7 @@ function Gate() {
 const rcTap = ev => { const k = ev.currentTarget, b = document.getElementById('rcbox'); if (!b || !b.hidden || (k._n = (k._n || 0) + 1) < 7) return; b.hidden = false; const i = document.getElementById('rcin'); i.focus(); i.scrollIntoView({ block: 'center' }); };
 function rcGo(msg) {
   const v = ((document.getElementById('rcin') || {}).value || '').trim().toUpperCase(); if (!v) return;
-  WSHA(v).then(hex => { if (hex === '184d5009dab98686e00f5d0f8e9723ce1015cdaab7d6d3588f73a36a8f571eb5') gotIt(msg, 'Review code accepted. The full game is unlocked.'); else msg.textContent = 'That code did not work.'; });
+  WSHA(v).then(hex => { if (hex === 'none') gotIt(msg, 'Review code accepted. The full game is unlocked.'); else msg.textContent = 'That code did not work.'; });
 }
 const gotIt = (msg, t) => { S.set.owned = true; S.set.bought = true; save(); confetti(); Snd.win(); msg.textContent = t; setTimeout(() => show(Home()), 1600); };
 function buyGo(el, msg) {

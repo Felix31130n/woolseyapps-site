@@ -3,7 +3,7 @@
    adds small locks to every button that leads to one, and tidies Settings. A person's page is free when a free lesson goes with them.
    Free for everyone: the questions, timeline, map, search and progress. Loaded right after notes.js, before the parts. window.WSPay comes from store.js. */
 (() => {
-  const FREE = 3, SAMPLE = [], PRICE = '$19.99', CODE = '2be656160617e1eb1b957f329f382fc0a37e561b8d1e3f9763f425eae23b6f2b', CK = 'business-owned', PRIV = 'https://docs.google.com/document/d/1xd0PD545zYZAt59RCrHc1_-PSjHk60bvVg4rZUuYpdI/edit';
+  const FREE = 3, SAMPLE = [], PRICE = '$19.99', CODE = 'none', CK = 'business-owned', PRIV = 'https://docs.google.com/document/d/1xd0PD545zYZAt59RCrHc1_-PSjHk60bvVg4rZUuYpdI/edit';
   const book = document.getElementById('p'), partOf = {}, names = {}, pay = () => window.WSPay, ok = () => { try { return localStorage.getItem(CK) == '1' } catch (e) { return false } };
   const owned = () => ok() || !!(pay() && pay().owned), free = id => partOf[id] <= FREE || SAMPLE.includes(String(id)), paid = id => id in partOf && !free(id) && !owned();
   const TH = () => window.PEOPLE || {}, tfree = k => !!TH()[k] && TH()[k].l.some(i => i in partOf && free(i)), tpaid = k => k in TH() && !tfree(k) && !owned();

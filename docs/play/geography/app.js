@@ -84,7 +84,7 @@
       row({ id: 'drills', onclick: () => { Snd.play('tap'); drills(); } }, (() => { const v = $('div'); v.innerHTML = `<svg viewBox="0 0 92 92" aria-hidden="true">${PIC.home}</svg>`; return v.firstChild; })(), 'Off the phone', `${DRILLS.length} short things to try at home, in the car or with a friend.`, null, 'See them')), tabs('games')), { key: 'tab:games', redo: games }); segTo(document);
   }
   /* The store reviewers' way to the paid levels, so they need not buy. Only the code's SHA-256 is here. The box stays hidden until the word Settings is tapped seven times. */
-  const CODE = '3e13c0a2559d475f56a48183523ca32a41d5296f7165d06aaa643846077c0050';
+  const CODE = 'none';
   function codeBox() {
     const msg = $('p', { role: 'status' }), box = $('input', { type: 'text', id: 'code', 'aria-label': 'Review code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false' });
     const go = () => WSHA(box.value.trim().toUpperCase()).then(h => { if (h !== CODE) { msg.textContent = 'That code did not work. Check the letters and try again.'; return; } S.set.owned = true; save(); settings(); WSK.toast('Every level is open.'); });

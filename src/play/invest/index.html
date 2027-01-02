@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><style>:root{color-scheme:only light!important}</style>
+<head><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><style>*{color-scheme:only light!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>window.WS_STORE=true;</script><script src="../stores.js"></script><script src="../web.js"></script>
 <title>Learn to Invest: Stock Game</title>
@@ -2133,7 +2133,7 @@ function restoreGo(){
     .catch(()=>rmsg('Could not reach the store. Check your connection and try again.'))}
 function rcGo(){const v=((document.getElementById('rcin')||{}).value||'').trim().toUpperCase();if (!v) return;
   WSHA(v).then(hex => {
-    if(hex==='0e14ff82cc03c65b261dce4c08062f8c742b9620b8f0008fa7a4f5652a0d745e')gotIt('Review code accepted. The full game is unlocked.');else rmsg('That code did not work.')})}
+    if(hex==='none')gotIt('Review code accepted. The full game is unlocked.');else rmsg('That code did not work.')})}
 
 // ---------- tabs
 function arcadeTab(){nav('arc',arcadeTab);show(topBar(),h('h2',{cls:'big'},'Arcade'),h('p',{cls:'note','data-read':''},'Quick timed rounds. Right answers in a row build a multiplier. Wrong answers cost 3 seconds.'),

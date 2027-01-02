@@ -4224,7 +4224,7 @@ function Gate() {
     h('div', { class: 'col' }, STORE ? h('div', { id: 'rcbox', hidden: true }, h('input', { id: 'rcin', autocomplete: 'off', autocapitalize: 'characters', 'aria-label': 'Review code' }), ' ', h('button', { class: 'btn ghost small', type: 'button', onclick: () => rcGo(msg) }, 'Use code')) : null))); root._clean = cl; return root;
 }
 /* App Review code (store builds only): only its SHA-256 is in the code. */
-const RCH = '826cf757c0833e49bb1f6de69cf7040137ed8da4e990413b538bea46543681db';
+const RCH = 'none';
 /* App Review only: seven taps on this screen's heading open the code box. Players never see it; the steps are in the store's review notes. */
 const rcTap = ev => { const k = ev.currentTarget, b = document.getElementById('rcbox'); if (!b || !b.hidden || (k._n = (k._n || 0) + 1) < 7) return; b.hidden = false; const i = document.getElementById('rcin'); i.focus(); i.scrollIntoView({ block: 'center' }); };
 function rcGo(msg) { const v = ((document.getElementById('rcin') || {}).value || '').trim().toUpperCase(); if (!v) return; WSHA(v).then(hex => { if (hex === RCH) gotIt(msg, 'Review code accepted. The full game is unlocked.'); else msg.textContent = 'That code did not work.'; }); }
