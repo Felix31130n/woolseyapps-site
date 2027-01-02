@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><style>:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070d2e">
+<title>Run the Team: Football GM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" class="hide">
+    <div class="toprow"><button id="tick" aria-label="Wins you should end with: what moves it"><canvas id="chart"></canvas><span class="px"><span class="ln"><b id="hName"></b><span id="hWhen"></span></span><span class="ln"><span id="pNow"></span><span id="pAll"></span></span></span></button><span id="sndHud"></span></div>
+    <div id="meters"></div>
+    <div id="goals"></div>
+  </header>
+  <main id="main"></main>
+  <footer id="foot" class="hide"></footer>
+  <div id="sndTop"></div>
+  <div id="pop" class="hide" role="dialog" aria-modal="true"><div id="popIn"></div></div>
+  <div id="fx" aria-hidden="true"></div>
+</div>
+<script>window.WS_STORE=true;</script>
+<script src="../stores.js"></script><script src="../web.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/snap.js"></script>
+<script src="js/desk.js"></script>
+<script src="js/gameday.js"></script>
+<script src="js/turn.js"></script>
+<script src="js/school.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/career.js"></script>
+<script src="js/story.js"></script>
+<script src="js/face.js"></script>
+<script src="js/play.js"></script>
+<script src="js/woolsey-sound.js"></script>
+<script src="js/wsha.js"></script>
+<script src="js/app.js"></script>
+<script>window.WS_MORE={review:false,self:'footballgm',theme:{bg:'#0b1666',panel:'#1a2fc0',ink:'#ffffff',dim:'#dbe2ff',line:'#5a70f0',accent:'#ffdf2b',accentInk:'#241000',fd:'BS,system-ui,sans-serif',fb:'AR,system-ui,sans-serif'},mounts:[{sel:'#sndTop',where:'prepend'}]};</script>
+<script src="js/woolsey-more.js"></script>
+</body>
+</html>

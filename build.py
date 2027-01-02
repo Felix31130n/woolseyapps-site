@@ -21,6 +21,7 @@ from pictures import SVG
 APPLE_PT = data.get("apple_pt", "")    # App Store Connect's campaign provider number; empty = plain store links
 meta.update({s: [p["title"], p["desc"]] for s, p in [*APPS.items(), *GUIDES.items()]})
 ICON = {**{s: g["icon"] for s, g in games.items()}, **{s: p["icon"] for s, p in [*APPS.items(), *GUIDES.items()]}}
+PLAY = {a["icon"] for a in apps if (SRC / "play" / f'{a["icon"]}.html').exists() or (SRC / "play" / a["icon"]).is_dir()}   # apps with a browser version; each gets its own page at /<icon>/
 PAGE_OF = {**{g["icon"]: s for s, g in games.items()}, **{p["icon"]: s for s, p in APPS.items()}}   # app -> its own page
 ORDER = {"live": 0, "review": 1, "soon": 2}
 POLICY_DATE = "January 1, 2027"   # change only when the privacy words or the app list change
@@ -153,7 +154,7 @@ def app_page(slug, p):
     a = next(a for a in apps if a["icon"] == p["icon"])
     guides = [s for s, g in GUIDES.items() if g["icon"] == p["icon"] and s not in p["rel"]]
     return page(slug, f'''<div class="wrap doc guide"><p><a href="./">← All apps</a></p><h1>{h(p["h1"], quote=False)}</h1><p class="lead">{h(p["intro"], quote=False)}</p>
-{app_box(a, slug, h(price_line(a)))}{shots(a["icon"], a["name"])}{blocks(p["body"])}{faq(p["faq"])}{related(guides + p["rel"])}</div>''' + STORE_JS, cls="guidepage")
+{play_box(a)}{app_box(a, slug, h(price_line(a)))}{shots(a["icon"], a["name"])}{blocks(p["body"])}{faq(p["faq"])}{related(guides + p["rel"])}</div>''' + STORE_JS, cls="guidepage")
 
 def guide(slug, p):
     a = next(a for a in apps if a["icon"] == p["icon"])
@@ -164,18 +165,98 @@ def guide(slug, p):
     return page(slug, f'''<div class="wrap doc guide"><p><a href="./">← All apps</a></p><h1>{h(p["h1"], quote=False)}</h1><p class="lead">{h(p["intro"], quote=False)}</p>
 {tool}{pic}{go if not tool else ""}{blocks(p["body"])}{go if tool else ""}{app_box(a, slug, h(price_line(a)))}{related([s for s in p["rel"] if s != p["game"]])}</div>''' + STORE_JS, cls="guidepage")
 
+START = {"courses": "Start free", "tools": "Use it free"}   # the word on the button that opens an app's own page; games say Play free
+FREE_PART = {"courses": "Parts 1 to 3, every lesson.", "tools": "The whole app, free."}
+
+SHORTER = {"markets": "Stock Market Course"}   # a name that fits the slim bar
+
+def own_page(a):
+    """/<icon>/: the app itself, filling the screen, under one slim bar with its store buttons (like /grief)."""
+    slug, live = PAGE_OF[a["icon"]], a["status"] == "live"
+    name = games[slug]["short"] if slug in games else SHORTER.get(a["icon"]) or a["name"].split(":")[0]
+    src = f'../play/{a["icon"]}.html?page' if (SRC / "play" / f'{a["icon"]}.html').exists() else f'../play/{a["icon"]}/'
+    desc = f'{name}, free in your browser. Nothing to install and no sign-in. {a["line"]}'
+    get = "<span>App coming soon</span>"
+    if live:
+        get = f'<a data-os="ios" href="{apple_url(a, a["icon"])}">App Store</a>'
+        get += f'<a data-os="android" href="{play_url(a, a["icon"])}">Google Play</a>' if a.get("play") else '<span data-os="android-note">Android app coming soon</span>'
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#14141c">
+<title>{h(name)}: free in your browser</title>
+<meta name="description" content="{h(desc)}">
+<link rel="canonical" href="{SITE}{slug}">
+<meta property="og:title" content="{h(name)}: free in your browser"><meta property="og:description" content="{h(desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE}{a["icon"]}/"><meta property="og:image" content="{SITE}share/{slug}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/{a["icon"]}.webp"><link rel="apple-touch-icon" href="../icons/{a["icon"]}.webp">
+<style>
+html,body{{margin:0;height:100%;overflow:hidden;background:#14141c}}
+body{{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top);font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}}
+header{{flex:none;display:flex;align-items:center;gap:8px;padding:5px 10px}}
+a{{color:inherit;text-decoration:none}}
+.home{{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 8px 0 4px}}
+.home i{{display:none;font-style:normal}}
+h1{{font:inherit;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:#d5d6e0}}
+.get{{flex:none;display:flex;align-items:center;gap:8px}}
+.get a{{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:#fff;color:#14141c}}
+.get span{{font-size:13px;color:#d5d6e0}}
+a:focus-visible{{outline:3px solid #7fd0ff;outline-offset:2px}}
+iframe{{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff;color-scheme:light}}
+[data-os=ios] [data-os^=android],[data-os=android] .get:has(a[data-os=android]) [data-os=ios]{{display:none}}
+@media (max-width:640px){{.home b{{display:none}}.home i{{display:inline}}[data-os=android-note]{{display:none}}}}
+@media (max-width:460px){{html:not([data-os]) body:has(a[data-os=android]) h1{{display:none}}.get{{margin-left:auto}}html:not([data-os]) .get a{{padding:0 11px;font-size:14px}}}}
+@media (max-height:480px){{header{{padding:2px 10px}}.home,.get a{{min-height:32px}}}}
+</style>
+</head>
+<body>
+<header><a class="home" href="../" aria-label="Woolsey Studios, all apps">‹ <b>Woolsey Studios</b><i>All apps</i></a><h1>{h(name)}</h1><div class="get">{get}</div></header>
+<iframe src="{src}" title="{h(name)}" allow="fullscreen; autoplay; clipboard-write; web-share" allowfullscreen></iframe>
+{STORE_JS}
+<script>document.querySelector("iframe").addEventListener("load",function(){{this.contentWindow.focus()}})</script>
+</body>
+</html>
+'''
+
+def play_files():
+    """The browser versions, each told which stores have its app and where its own page is. Only apps.json knows; nothing is typed twice."""
+    shutil.copytree(SRC / "play", OUT / "play", dirs_exist_ok=True)
+    stores = {}
+    for a in apps:
+        if a["icon"] not in PLAY:
+            continue
+        live = a["status"] == "live"
+        stores[a["icon"]] = {"ios": apple_url(a, a["icon"]).replace("&amp;", "&") if live else "",
+                             "play": play_url(a, a["icon"]).replace("&amp;", "&") if live and a.get("play") else ""}
+        f = OUT / "play" / f'{a["icon"]}.html'
+        if f.exists():
+            add = json.dumps({**stores[a["icon"]], "page": f'/{a["icon"]}/'})
+            t, n = re.subn(r"window\.WS_WEB *= *\{[^}]*\}", lambda m: f"{m[0]};Object.assign(window.WS_WEB,{add})", f.read_text(), count=1)
+            assert n == 1, f
+            f.write_text(t)
+    (OUT / "play" / "stores.js").write_text("window.WS_STORES = " + json.dumps(stores) + ";\n")
+
+def play_box(a):
+    """The big button that opens the app's own page."""
+    return f'''<a class="playbox" href="{a["icon"]}/"><img src="icons/{a["icon"]}.webp" alt="" width="76" height="76"><span><b>{START.get(a["cat"], "Play free")} in your browser</b>{FREE_PART.get(a["cat"], "The free part of the app, right here.")} Nothing to install.</span></a>''' if a["icon"] in PLAY else ""
+
 def card(a, sec):
-    if a.get("web"):   # a free app that runs on this site
-        badge = '<span class="badge live">Free in your browser</span>'
-        btn = f'<a class="btn" href="{SITE if preview else ""}{a["web"]}">Open the app</a>'
-    elif a["status"] == "live":
-        badge = f'<span class="badge live">{"On both app stores" if a.get("play") else "On the App Store"}</span>'
-        btn = f'<a class="btn" href="{apple_url(a, "home")}">Download on the App Store</a>'
-        if a.get("play"):
-            btn += f'<a class="btn" style="margin-top:8px" href="{play_url(a)}">Get it on Google Play</a>'
+    """Every app that runs in the browser says so, opens its own page, and has a button for each store it is on."""
+    base = SITE if preview else ""
+    if a.get("web"):   # a free app that lives only on this site
+        badge, btn = '<span class="badge live">Free in your browser</span>', f'<a class="btn go" href="{base}{a["web"]}">Open the app</a>'
     else:
-        badge = f'<span class="badge">{"In store review" if a["status"] == "review" else "Coming soon"}</span>'
-        btn = '<span class="btn">Coming soon</span>'
+        ready = a["icon"] in PLAY
+        badge = '<span class="badge live">Free in your browser</span>' if ready else '<span class="badge">Coming soon</span>'
+        btn = f'<a class="btn go" href="{base}{a["icon"]}/">{START.get(a["cat"], "Play free")}</a>' if ready else ""
+        if a["status"] == "live":
+            btn += f'<a class="btn" href="{apple_url(a, "home")}">Download on the App Store</a>'
+            btn += f'<a class="btn" href="{play_url(a)}">Get it on Google Play</a>' if a.get("play") else '<p class="soon">Coming soon to Google Play</p>'
+        else:
+            btn += '<p class="soon">Coming soon to the App Store and Google Play</p>'
     return f'''<article class="card"><img src="icons/{a["icon"]}.webp" alt="" width="76" height="76" loading="lazy">{badge}
 <h3>{h(a["name"]) if a["icon"] not in PAGE_OF or preview else f'<a href="{PAGE_OF[a["icon"]]}">{h(a["name"])}</a>'}</h3><p>{h(a["line"])}</p><p class="price">{h(a.get("price", sec["price"]))}</p>{btn}</article>'''
 
@@ -196,15 +277,12 @@ def home():
         secs.append(f'''<section id="{s["id"]}"><div class="wrap"><h2>{s["title"]}</h2>
 <p class="sub">{n} {s["unit"][n != 1]}. {h(s["blurb"])}</p>
 <div class="grid">{"".join(card(a, s) for a in mine)}</div></div></section>''')
-    icons = "".join(f'<img src="icons/{a["icon"]}.webp" alt="{h(a["name"])}" width="120" height="120">' for a in apps if not a.get("web"))
-    live = {a["icon"]: a["status"] == "live" for a in apps}
     base = SITE if preview else ""
-    tiles = "".join(f'<a class="t" href="{base}{slug}"><img src="icons/{g["icon"]}.webp" alt="" width="64" height="64" loading="lazy"><b>{h(g["short"])}</b><span>Play free ›</span></a>'
-                    for slug, g in sorted(games.items(), key=lambda kv: not live[kv[1]["icon"]]))
+    icons = "".join(f'<a href="{base}{a["icon"]}/"><img src="icons/{a["icon"]}.webp" alt="{h(a["name"])}, free in your browser" width="120" height="120"></a>' for a in apps if a["icon"] in PLAY)
     return page("", f'''<div class="wrap hero"><div><h1>Apps for the things you keep searching for</h1>
 <p>Each Woolsey Studios app started as a search that came up short. Learn a sport your kids play, a new hobby, or a skill for work, in plain language and with games that teach by doing.</p>
+<p class="try"><b>Every app is free to try right here in your browser.</b> Tap a picture to open one. Nothing to install.</p>
 <div class="jump">{"".join(jumps)}</div></div><div class="icons">{icons}</div></div>
-<div class="wrap free"><h2>Play free in your browser</h2><p>No download needed. Try the free part of each game right here, then keep going in the app.</p><div class="row">{tiles}</div></div>
 {"".join(secs)}
 {"" if preview else guides_home()}
 <div class="wrap facts">
@@ -312,7 +390,11 @@ if not (OUT / "twc-email.js").exists():
 shutil.copytree(SRC / "icons", OUT / "icons", dirs_exist_ok=True)
 shutil.copytree(SRC / "fonts", OUT / "fonts", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.css"))
 if not preview:
-    shutil.copytree(SRC / "play", OUT / "play", dirs_exist_ok=True)
+    play_files()
+    for a in apps:
+        if a["icon"] in PLAY:
+            (OUT / a["icon"]).mkdir(exist_ok=True)
+            (OUT / a["icon"] / "index.html").write_text(own_page(a))
     for slug, g in games.items():
         (OUT / f"{slug}.html").write_text(game(slug, g))
     for slug, p in APPS.items():

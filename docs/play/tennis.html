@@ -168,7 +168,7 @@ html.big .lv b{font-size:18px}html.big .lv .ls,html.big .rhead .rs,html.big .rst
 @media (max-width:345px){.screen:not(.play):not(.title) header.top:has(.wsm-btn) .tt{visibility:hidden}.wds{gap:5px}.wds .wd{min-width:0;padding-left:7px;padding-right:7px;font-size:17px;flex:0 1 auto}.qbox{padding-bottom:4px}.qhead{min-height:30px}}
 </style>
 <script>window.WS_KIT={"app":"tennis","theme":{"bg":"#fff8ec","panel":"#fffdf7","ink":"#3a1730","dim":"#6d4a5e","line":"#e2c9ac","accent":"#3a1730","accentInk":"#fff8ec","good":"#2f6b34","bad":"#a02130","fd":"\"Young Serif\",Georgia,serif","fb":"\"Atkinson Hyperlegible\",system-ui,sans-serif"}};</script>
-<script>window.WSL_DEFAULT="en";window.WSL_LOCK="en";window.WS_WEB={"app": "Learn Tennis", "free": "Rounds 1 and 2", "ios": "https://apps.apple.com/us/app/id6852042415", "play": ""};</script><script>/* Woolsey Studios web twin: the free part of an app, played in a browser on woolseyapps.com.
+<script>window.WSL_DEFAULT="en";window.WSL_LOCK="en";window.WS_WEB={"app": "Learn Tennis", "free": "Rounds 1 and 2", "ios": "https://apps.apple.com/us/app/id6852042415", "play": ""};Object.assign(window.WS_WEB,{"ios": "https://apps.apple.com/us/app/id6852042415", "play": "", "page": "/tennis/"});</script><script>/* Woolsey Studios web twin: the free part of an app, played in a browser on woolseyapps.com.
    window.WS_WEB = {app, free, ios, play}. Adds one steady "get the app" bar at the top (never a pop-up),
    plus helpers the app calls at natural stops: WSWEB.levelEnd() and WSWEB.gateButtons(). */
 (function () {
@@ -217,6 +217,7 @@ html.big .lv b{font-size:18px}html.big .lv .ls,html.big .rhead .rs,html.big .rst
   function bar() {
     if (document.querySelector('.wsw-bar')) return;
     document.head.append(el('style', null, css));
+    if (/[?&]page/.test(location.search)) { document.head.append(el('style', null, ':root{--wsw-h:0px!important}')); return; } /* the app's own page already has the store buttons */
     const short = window.innerWidth < 430;
     const text = !live ? (short ? 'Free here. App coming soon' : `Free to play here: ${C.free}. The app is coming soon.`) : short ? 'Free here' : `Free to play here: ${C.free}. The app keeps going.`;
     const links = storeLinks('');
@@ -224,7 +225,7 @@ html.big .lv b{font-size:18px}html.big .lv .ls,html.big .rhead .rs,html.big .rst
     if (a) a.textContent = short ? 'Get the app' : (isAndroid && !C.play ? 'Get the iPhone app' : 'Get the app');
     let framed = false; try { framed = window.top !== window; } catch (e) { framed = true; }
     /* inside the site page: one tap opens the same game on its own, filling the whole screen */
-    const full = framed && /^https:/.test(location.href) ? el('a', { href: location.href, target: '_blank', rel: 'noopener', class: 'wsw-full', 'aria-label': 'Play full screen' }, '⛶ Full screen') : null;
+    const full = framed && /^https:/.test(location.href) ? el('a', { href: C.page || location.href, target: '_blank', rel: 'noopener', class: 'wsw-full', 'aria-label': 'Play full screen' }, '⛶ Full screen') : null;
     const b = el('div', { class: 'wsw-bar', role: 'region', 'aria-label': 'Get the app' }, el('span', { class: 'wsw-t' }, text), a, full);
     document.body.prepend(b);
   }

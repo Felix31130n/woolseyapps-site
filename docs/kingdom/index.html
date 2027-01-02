@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#14141c">
+<title>Run the Kingdom: free in your browser</title>
+<meta name="description" content="Run the Kingdom, free in your browser. Nothing to install and no sign-in. Rule a medieval kingdom. Keep your word, build your deck, find the poisoner and hold the crown.">
+<link rel="canonical" href="https://www.woolseyapps.com/medieval-kingdom-simulator">
+<meta property="og:title" content="Run the Kingdom: free in your browser"><meta property="og:description" content="Run the Kingdom, free in your browser. Nothing to install and no sign-in. Rule a medieval kingdom. Keep your word, build your deck, find the poisoner and hold the crown.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.woolseyapps.com/kingdom/"><meta property="og:image" content="https://www.woolseyapps.com/share/medieval-kingdom-simulator.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/kingdom.webp"><link rel="apple-touch-icon" href="../icons/kingdom.webp">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#14141c}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top);font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+header{flex:none;display:flex;align-items:center;gap:8px;padding:5px 10px}
+a{color:inherit;text-decoration:none}
+.home{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 8px 0 4px}
+.home i{display:none;font-style:normal}
+h1{font:inherit;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:#d5d6e0}
+.get{flex:none;display:flex;align-items:center;gap:8px}
+.get a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:#fff;color:#14141c}
+.get span{font-size:13px;color:#d5d6e0}
+a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px}
+iframe{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff;color-scheme:light}
+[data-os=ios] [data-os^=android],[data-os=android] .get:has(a[data-os=android]) [data-os=ios]{display:none}
+@media (max-width:640px){.home b{display:none}.home i{display:inline}[data-os=android-note]{display:none}}
+@media (max-width:460px){html:not([data-os]) body:has(a[data-os=android]) h1{display:none}.get{margin-left:auto}html:not([data-os]) .get a{padding:0 11px;font-size:14px}}
+@media (max-height:480px){header{padding:2px 10px}.home,.get a{min-height:32px}}
+</style>
+</head>
+<body>
+<header><a class="home" href="../" aria-label="Woolsey Studios, all apps">‹ <b>Woolsey Studios</b><i>All apps</i></a><h1>Run the Kingdom</h1><div class="get"><a data-os="ios" href="https://apps.apple.com/us/app/id6852707479">App Store</a><span data-os="android-note">Android app coming soon</span></div></header>
+<iframe src="../play/kingdom/" title="Run the Kingdom" allow="fullscreen; autoplay; clipboard-write; web-share" allowfullscreen></iframe>
+<script>(function(){var u=navigator.userAgent,d=document.documentElement;
+if(/Android/.test(u))d.dataset.os="android";else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.dataset.os="ios"})()</script>
+<script>document.querySelector("iframe").addEventListener("load",function(){this.contentWindow.focus()})</script>
+</body>
+</html>

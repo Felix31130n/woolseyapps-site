@@ -1,0 +1,11 @@
+/* store build only: the unlock page, locks, and room for the phone's clock and home bar */
+#p{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.lk{width:22px;height:22px;flex:none;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2;opacity:.75}
+#unlock{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#ffc400;display:flex;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));font-size:20px;line-height:1.36}
+#unlock>div{margin:auto;width:100%;max-width:440px;background:#fffaf0;color:#111;border:3px solid #111;padding:22px 18px 18px;display:grid;gap:14px;border-radius:24px}#unlock h1{text-align:center;text-wrap:balance}
+#unlock ul{padding-left:1.1em;display:grid;gap:.3em}#unlock button{cursor:pointer}#unlock button[disabled]{opacity:.6}
+#unlock .t:empty{display:none}
+#ul-set{display:grid;gap:8px;margin-bottom:10px}#ul-code form{display:grid;gap:8px}#ul-code input{font:inherit;min-height:48px;width:100%;padding:0 10px;border:2px solid currentColor;border-radius:8px;user-select:text}
+@media(max-height:660px){#unlock{font-size:17px}#unlock>div{padding:14px 14px 12px;gap:9px}#unlock h1{font-size:27px}}
+#p .row .lk,#p .pr .lk{stroke:var(--dim);stroke-width:2;justify-self:end;width:22px;height:22px}#p .pr:has(.lk)>i:last-of-type{display:none}#p .lnk .lk{display:inline-block;margin-left:6px;vertical-align:-4px}
+#p .wrapc .lk{display:inline-block;width:15px;height:15px;margin:0 0 -2px 5px;fill:none;stroke:currentColor;stroke-width:2.2}

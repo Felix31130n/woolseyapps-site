@@ -490,6 +490,7 @@ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');};</script>
   function bar() {
     if (document.querySelector('.wsw-bar')) return;
     document.head.append(el('style', null, css));
+    if (/[?&]page/.test(location.search)) { document.head.append(el('style', null, ':root{--wsw-h:0px!important}')); return; } /* the app's own page already has the store buttons */
     const short = window.innerWidth < 430;
     const text = !live ? (short ? 'Free here. App coming soon' : `Free to play here: ${C.free}. The app is coming soon.`) : short ? 'Free here' : `Free to play here: ${C.free}. The app keeps going.`;
     const links = storeLinks('');
@@ -497,7 +498,7 @@ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');};</script>
     if (a) a.textContent = short ? 'Get the app' : (isAndroid && !C.play ? 'Get the iPhone app' : 'Get the app');
     let framed = false; try { framed = window.top !== window; } catch (e) { framed = true; }
     /* inside the site page: one tap opens the same game on its own, filling the whole screen */
-    const full = framed && /^https:/.test(location.href) ? el('a', { href: location.href, target: '_blank', rel: 'noopener', class: 'wsw-full', 'aria-label': 'Play full screen' }, '⛶ Full screen') : null;
+    const full = framed && /^https:/.test(location.href) ? el('a', { href: C.page || location.href, target: '_blank', rel: 'noopener', class: 'wsw-full', 'aria-label': 'Play full screen' }, '⛶ Full screen') : null;
     const b = el('div', { class: 'wsw-bar', role: 'region', 'aria-label': 'Get the app' }, el('span', { class: 'wsw-t' }, text), a, full);
     document.body.prepend(b);
   }
