@@ -56,13 +56,18 @@ m.addEventListener("change",label);label()}})();
 </html>
 '''
 
+def play_url(a):
+    return f'https://play.google.com/store/apps/details?id={a["play"]}'
+
 def card(a, sec):
     if a.get("web"):   # a free app that runs on this site
         badge = '<span class="badge live">Free in your browser</span>'
         btn = f'<a class="btn" href="{SITE if preview else ""}{a["web"]}">Open the app</a>'
     elif a["status"] == "live":
-        badge = '<span class="badge live">On the App Store</span>'
+        badge = f'<span class="badge live">{"On both app stores" if a.get("play") else "On the App Store"}</span>'
         btn = f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a>'
+        if a.get("play"):
+            btn += f'<a class="btn" style="margin-top:8px" href="{play_url(a)}">Get it on Google Play</a>'
     else:
         badge = f'<span class="badge">{"In store review" if a["status"] == "review" else "Coming soon"}</span>'
         btn = '<span class="btn">Coming soon</span>'
@@ -178,7 +183,9 @@ def grief_page():
 
 def game(slug, g):
     a = next(a for a in apps if a["icon"] == g["icon"])
-    after = (f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p>'
+    gp = f'<a class="btn" href="{play_url(a)}">Get it on Google Play</a>' if a.get("play") else ""
+    android = "" if a.get("play") else " Android version coming soon."
+    after = (f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a>{gp}<p>Free to start, one $1.99 unlock. No ads, no subscription.{android}</p>'
              if a["status"] == "live" else "<p>Coming soon to the App Store and Google Play. Free to start, one $1.99 unlock. No ads, no subscription.</p>")
     items = "".join(f"<li>{h(x)}</li>" for x in g["list"])
     return page(slug, f'''<div class="wrap"><p><a href="./">← All apps</a></p><h1>{h(g["h1"])}</h1>
@@ -209,4 +216,6 @@ if not preview:
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")
+    # Google Search Console's proof that the site is ours. It has to stay for good.
+    (OUT / "googleb8d298e1866e2b1a.html").write_text("google-site-verification: googleb8d298e1866e2b1a.html")
 print(f"built {len(apps)} apps into {OUT}")
