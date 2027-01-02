@@ -1,5 +1,6 @@
 """Builds the Woolsey Studios site into docs/ (what gets served). Edit src/apps.json, then run: python3 build.py
    python3 build.py --preview DIR  writes home, support and privacy with .html links, for a private preview."""
+import re
 import json, shutil, sys, pathlib
 from html import escape as h
 
@@ -13,7 +14,7 @@ load = lambda n: json.loads((SRC / n).read_text())
 data, games, meta = load("apps.json"), load("games.json"), load("meta.json")
 apps = data["apps"]
 ORDER = {"live": 0, "review": 1, "soon": 2}
-POLICY_DATE = "December 30, 2026"   # change only when the privacy words or the app list change
+POLICY_DATE = "January 1, 2027"   # change only when the privacy words or the app list change
 MAIL = f'<a href="mailto:{STUDIO}">{STUDIO}</a>'
 
 def page(slug, body, current="", cls=""):
@@ -56,7 +57,10 @@ m.addEventListener("change",label);label()}})();
 '''
 
 def card(a, sec):
-    if a["status"] == "live":
+    if a.get("web"):   # a free app that runs on this site
+        badge = '<span class="badge live">Free in your browser</span>'
+        btn = f'<a class="btn" href="{SITE if preview else ""}{a["web"]}">Open the app</a>'
+    elif a["status"] == "live":
         badge = '<span class="badge live">On the App Store</span>'
         btn = f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a>'
     else:
@@ -76,7 +80,7 @@ def home():
         secs.append(f'''<section id="{s["id"]}"><div class="wrap"><h2>{s["title"]}</h2>
 <p class="sub">{n} {s["unit"][n != 1]}. {h(s["blurb"])}</p>
 <div class="grid">{"".join(card(a, s) for a in mine)}</div></div></section>''')
-    icons = "".join(f'<img src="icons/{a["icon"]}.webp" alt="{h(a["name"])}" width="120" height="120">' for a in apps)
+    icons = "".join(f'<img src="icons/{a["icon"]}.webp" alt="{h(a["name"])}" width="120" height="120">' for a in apps if not a.get("web"))
     live = {a["icon"]: a["status"] == "live" for a in apps}
     base = SITE if preview else ""
     tiles = "".join(f'<a class="t" href="{base}{slug}"><img src="icons/{g["icon"]}.webp" alt="" width="64" height="64" loading="lazy"><b>{h(g["short"])}</b><span>Play free ›</span></a>'
@@ -110,7 +114,7 @@ def support():
                 + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in qa) + TWC_SCRIPT + "</div>", "support")
 
 def privacy():
-    names = [a["name"] for a in apps if a["icon"] != "twc"] + ["10-Minute Sketch: Pen & Ink"]
+    names = [a["name"] for a in apps if a["icon"] != "twc" and not a.get("web")] + ["10-Minute Sketch: Pen & Ink"]
     listed = h(", ".join(names[:-1]) + " and " + names[-1])
     parts = [("What the games collect", "Nothing. The games have no accounts, no sign-in, no advertising, and no analytics or tracking tools. They do not collect, sell or share personal information, and they do not send anything about you or your play to Woolsey Studios or anyone else."),
      ("What stays on your device", "Each game saves your progress on your own device: stars, levels finished, best scores, your day streak, questions to review, cards collected and settings such as text size and sound. Each game also keeps simple counts on the device, such as how many times a level was started or finished. These are numbers only, with no name or ID attached, and they never leave the device. You can erase all of it at any time with the game's reset button, by clearing the app's data, or by uninstalling the app."),
@@ -118,6 +122,7 @@ def privacy():
      ("Read to me", "The Read to me button reads the screen out loud using the voice built into your device. Woolsey Studios receives nothing from it."),
      ("Purchases", "The one-time unlock is sold through Google Play or the App Store. Payment is handled entirely by Google or Apple. Woolsey Studios never sees your payment details, name or email address."),
      ("Links to other apps", 'The "More apps" page lists other Woolsey Studios apps. Tapping one opens its store page. Nothing is sent from the game when you do.'),
+     ("Grief Support (on this website)", 'The free grief app at woolseyapps.com/grief saves what you write, and any photo you add, in your own browser on your own device. None of it is sent to Woolsey Studios or anyone else, and this site counts no visitors. A text or email you choose to send goes through your own phone. "Delete everything" inside the app removes what it saved. The site is hosted by GitHub, which, like any web host, receives your IP address when a page loads.'),
      ("Audience", "The games are made for adults: parents learning their kids' sports and adults taking up a new hobby or skill. They are written in plain language so anyone can follow them. They are not directed to children and collect no information from anyone."),
      ("Changes", "If this policy changes, the new version will be posted at this same address with a new effective date."),
      ("Contact", f"Woolsey Studios, Bellingham, Washington, USA. Email: {MAIL}")]
@@ -156,6 +161,21 @@ def short_page(a, slug):
 </html>
 '''
 
+def grief_page():
+    """The app's own page with this site's address, link preview and home screen icon."""
+    s = (SRC / "grief" / "index.html").read_text()
+    desc = "A free, private grief support app. Help for a hard moment, answers to common worries and a place to write. English and Spanish."
+    head = f'''<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}grief/">
+<meta property="og:title" content="Grief support">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE}grief/icon-180.png">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Grief support">'''
+    s, n = re.subn(r'<meta name="claude:search"[^>]*>', lambda m: head, s)
+    assert n == 1, "grief page head changed"
+    return s
+
 def game(slug, g):
     a = next(a for a in apps if a["icon"] == g["icon"])
     after = (f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p>'
@@ -182,8 +202,10 @@ if not preview:
         a = next(a for a in apps if a["icon"] == icon)
         (OUT / slug).mkdir(exist_ok=True)
         (OUT / slug / "index.html").write_text(short_page(a, slug))
+    shutil.copytree(SRC / "grief", OUT / "grief", dirs_exist_ok=True)
+    (OUT / "grief" / "index.html").write_text(grief_page())
     (OUT / "404.html").write_text(home().replace("<head>", '<head>\n<base href="/">', 1))
-    urls = "".join(f"<url><loc>{SITE}{s}</loc></url>" for s in meta)
+    urls = "".join(f"<url><loc>{SITE}{s}</loc></url>" for s in [*meta, "grief/"])
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")

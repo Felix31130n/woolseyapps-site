@@ -4,7 +4,8 @@
   {"id":"learning","title":"Learning Games","unit":["game","games"],"blurb":"Learn a sport, a skill or a subject by playing it. Each one opens free.","price":"Free to start, $1.99 unlock"},
   {"id":"strategy","title":"Strategy Games","unit":["game","games"],"blurb":"Long games of big decisions. Lead a country or run a company, one choice at a time.","price":"Free to start, $1.99 unlock"},
   {"id":"courses","title":"Courses","unit":["course","courses"],"blurb":"Deep, self-paced courses for adults. The first 3 parts are free.","price":"Parts 1 to 3 free, $19.99 once"},
-  {"id":"tools","title":"Productivity Tools","unit":["tool","tools"],"blurb":"Useful tools for work.","price":"Free"}
+  {"id":"tools","title":"Productivity Tools","unit":["tool","tools"],"blurb":"Useful tools for work.","price":"Free"},
+  {"id":"free-support","title":"Free Support Apps","unit":["app","apps"],"blurb":"Help for hard times. Free to use, with no ads and no sign-in.","price":"Free, always"}
  ],
  "apps": [
   {"icon":"basketball","cat":"learning","status":"live","apple":"6847992574","name":"Learn Basketball Rules & Plays","line":"Rules, plays, defense and the legends. Shoot, pass and play D as you learn."},
@@ -31,6 +32,7 @@
   {"icon":"philosophy","cat":"courses","status":"live","apple":"6853605342","name":"Sisyphus: Learn Philosophy","line":"Stoicism, ethics, critical thinking and the big ideas, in short, clear lessons."},
   {"icon":"business","cat":"courses","status":"review","name":"Tycoon: Learn Business","line":"Finance, marketing, pricing and strategy, learned by making the decisions yourself."},
   {"icon":"markets","cat":"courses","status":"review","name":"Stock Market & Trading Course","line":"Stocks, trading, bonds, options and crypto, taught with real past prices and pretend money."},
-  {"icon":"twc","cat":"tools","status":"live","apple":"6847827638","name":"TWC Cost per SF","line":"Quick early cost per square foot for 42 building types."}
+  {"icon":"twc","cat":"tools","status":"live","apple":"6847827638","name":"TWC Cost per SF","line":"Quick early cost per square foot for 42 building types."},
+  {"icon":"grief","cat":"free-support","status":"live","web":"grief/","name":"Grief Support","line":"Help for a hard moment, answers to common worries and a private place to write. English and Spanish."}
  ]
 }
