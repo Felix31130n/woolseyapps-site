@@ -124,6 +124,38 @@ def privacy():
     head = f'<h1>Privacy Policy</h1><p>Woolsey Studios. Effective {POLICY_DATE}.</p><p>This policy covers every Woolsey Studios game and course: {listed}. TWC Cost per SF has its own policy on its store page.</p>'
     return page("privacy", '<div class="wrap doc">' + head + "".join(f"<h2>{t}</h2><p>{p}</p>" for t, p in parts) + "</div>", "privacy")
 
+# Short addresses for captions people have to type, e.g. /sisyphus: icon name -> address.
+SHORT = {"philosophy": "sisyphus"}
+
+def short_page(a, slug):
+    store = f'https://apps.apple.com/us/app/id{a["apple"]}'
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{h(a["name"])}</title>
+<meta name="description" content="{h(a["line"])}">
+<link rel="canonical" href="{SITE}{slug}/">
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))location.replace("{store}");</script>
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main><div class="wrap" style="max-width:420px;text-align:center;padding-top:48px;padding-bottom:48px">
+<img src="../icons/{a["icon"]}.webp" alt="" width="120" height="120" style="border-radius:26px">
+<h1 style="font-size:30px">{h(a["name"])}</h1>
+<p>{h(a["line"])}</p>
+<p id="android" hidden><strong>Coming soon to Android.</strong> It is on iPhone and iPad now.</p>
+<p id="get"><a class="btn" href="{store}">Get it on the App Store</a></p>
+<p><a href="../">All Woolsey Studios apps</a></p>
+</div></main>
+<script>if(/Android/.test(navigator.userAgent)){{document.getElementById("android").hidden=false;document.getElementById("get").hidden=true}}</script>
+</body>
+</html>
+'''
+
 def game(slug, g):
     a = next(a for a in apps if a["icon"] == g["icon"])
     after = (f'<a class="btn" href="https://apps.apple.com/us/app/id{a["apple"]}">Download on the App Store</a><p>Free to start, one $1.99 unlock. No ads, no subscription. Android version coming soon.</p>'
@@ -146,6 +178,10 @@ if not preview:
     shutil.copytree(SRC / "play", OUT / "play", dirs_exist_ok=True)
     for slug, g in games.items():
         (OUT / f"{slug}.html").write_text(game(slug, g))
+    for icon, slug in SHORT.items():
+        a = next(a for a in apps if a["icon"] == icon)
+        (OUT / slug).mkdir(exist_ok=True)
+        (OUT / slug / "index.html").write_text(short_page(a, slug))
     (OUT / "404.html").write_text(home().replace("<head>", '<head>\n<base href="/">', 1))
     urls = "".join(f"<url><loc>{SITE}{s}</loc></url>" for s in meta)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')

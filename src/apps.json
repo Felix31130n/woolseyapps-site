@@ -28,7 +28,7 @@
   {"icon":"company","cat":"strategy","status":"live","apple":"6852334680","name":"Run the Company: Business Game","line":"Be the CEO of a giant company for 10 years. Grow the stock, beat your rival and try not to get fired."},
   {"icon":"kingdom","cat":"strategy","status":"live","apple":"6852707479","name":"Run the Kingdom: Medieval Sim","line":"Rule a medieval kingdom. Keep your word, build your deck, find the poisoner and hold the crown."},
   {"icon":"footballgm","cat":"strategy","status":"review","name":"Run the Team: Football GM","line":"Run a football team: draft, trade, settle the fights and call the plays."},
-  {"icon":"philosophy","cat":"courses","status":"review","name":"Sisyphus: Learn Philosophy","line":"Stoicism, ethics, critical thinking and the big ideas, in short, clear lessons."},
+  {"icon":"philosophy","cat":"courses","status":"live","apple":"6853605342","name":"Sisyphus: Learn Philosophy","line":"Stoicism, ethics, critical thinking and the big ideas, in short, clear lessons."},
   {"icon":"business","cat":"courses","status":"review","name":"Tycoon: Learn Business","line":"Finance, marketing, pricing and strategy, learned by making the decisions yourself."},
   {"icon":"markets","cat":"courses","status":"review","name":"Stock Market & Trading Course","line":"Stocks, trading, bonds, options and crypto, taught with real past prices and pretend money."},
   {"icon":"twc","cat":"tools","status":"live","apple":"6847827638","name":"TWC Cost per SF","line":"Quick early cost per square foot for 42 building types."}
